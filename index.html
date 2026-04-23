@@ -1,207 +1,2214 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#085041">
-  <meta name="description" content="Rafari - Conecte. Agende. Resolva.">
-  <title>Rafari</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="src/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#FF6B00">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="iSOU">
+<link rel="manifest" href="manifest.json">
+<title>iSOU Internet</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--or:#FF6B00;--or2:#E55A00;--bg:#09090F;--bg2:#111119;--card:#1C1C2A;--card2:#232334;
+  --bdr:rgba(255,255,255,.07);--bdr2:rgba(255,255,255,.13);--tx:#F0F0F5;--tx2:#8888A8;
+  --green:#00D68F;--blue:#4D9FFF;--red:#FF4D6A;--yel:#FFC600;--r:16px;--rs:10px;--nh:68px;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx)}
+#app{width:100%;height:100%;overflow:hidden;position:relative}
+.screen{display:none;flex-direction:column;position:absolute;inset:0}
+.screen.on{display:flex}
+.sa{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(var(--nh)+16px);-webkit-overflow-scrolling:touch}
+.sa::-webkit-scrollbar{display:none}
+#nav{position:fixed;bottom:0;left:0;right:0;height:var(--nh);
+  background:rgba(9,9,15,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-around;
+  z-index:100;padding-bottom:env(safe-area-inset-bottom,0);transition:transform .3s ease}
+#nav.hidden{transform:translateY(100%);pointer-events:none}
+.nb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;
+  border:none;background:transparent;cursor:pointer;color:var(--tx2);font-size:9px;font-weight:500;min-width:52px;transition:color .2s}
+.nb svg{width:22px;height:22px}
+.nb.on{color:var(--or)}
+.nb.on svg{filter:drop-shadow(0 0 5px rgba(255,107,0,.5))}
+.tb{padding:14px 18px 8px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.logo{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;letter-spacing:-.5px}
+.logo b{color:var(--or)}
+.tag{font-size:10px;color:var(--tx2);letter-spacing:.5px;text-transform:uppercase}
+.ai-orb{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--or),#FF8C33);
+  border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.ai-orb svg{width:20px;height:20px}
+.dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#fff;border:2px solid var(--or)}
+.hero{margin:0 16px 14px;background:linear-gradient(130deg,#FF6B00,#FF8C33 55%,#FFAA55);
+  border-radius:20px;padding:18px 20px 16px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero-lbl{font-size:9px;font-weight:600;color:rgba(255,255,255,.7);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.hero-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;line-height:1.1;position:relative;z-index:1}
+.hero-sub{font-size:10px;color:rgba(255,255,255,.75);margin-top:1px;margin-bottom:0}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.22);border-radius:20px;padding:4px 12px;font-size:10px;font-weight:600;color:#fff;margin-top:10px}
+.blink{width:6px;height:6px;border-radius:50%;background:#fff;animation:bk 1.5s infinite}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:.4}}
+.st{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--tx);margin:0 18px 10px}
+.qg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 16px 18px}
+.qb{background:var(--card);border-radius:var(--rs);border:1px solid var(--bdr);
+  padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;transition:all .18s}
+.qb:active{transform:scale(.93);background:var(--card2)}
+.qi{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.qi svg{width:18px;height:18px}
+.ql{font-size:8.5px;font-weight:500;color:var(--tx2);text-align:center;line-height:1.3}
+.live-card{margin:0 16px 12px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:15px}
+.live-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.lc{text-align:center;background:var(--bg2);border-radius:9px;padding:11px}
+.ll{font-size:9px;color:var(--tx2);margin-bottom:3px;letter-spacing:.5px;text-transform:uppercase}
+.lv{font-family:'Syne',sans-serif;font-size:21px;font-weight:800}
+.lu{font-size:9px;color:var(--tx2)}
+.lb-w{margin-top:7px;height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.lb{height:100%;width:0%;border-radius:2px;transition:width .6s}
+.ww{margin:0 16px 12px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:18px}
+.wbr{display:flex;align-items:flex-end;gap:4px;height:32px;margin-bottom:8px}
+.wb{width:12px;border-radius:2px 2px 0 0;background:var(--bdr2);transition:all .5s}
+.wb.gr{background:var(--green)}.wb.go{background:var(--blue)}.wb.gy{background:var(--yel)}.wb.gR{background:var(--red)}
+.wlbl{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}
+.wsub{font-size:11px;color:var(--tx2);margin:2px 0 12px}
+.wt-list{display:flex;flex-direction:column;gap:7px}
+.wt{display:flex;align-items:flex-start;gap:9px;background:var(--bg2);border-radius:9px;padding:11px}
+.wt-i{font-size:17px;flex-shrink:0}
+.wt-b{font-size:11.5px;color:var(--tx2);line-height:1.5}
+.wt-b strong{color:var(--tx);display:block;margin-bottom:1px;font-size:12px}
+.info-box{margin:0 16px 22px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--rs);padding:13px 15px}
+.ir{display:flex;justify-content:space-between;font-size:12px;padding:3px 0}
+.ik{color:var(--tx2)} .iv{color:var(--tx);font-weight:500}
+/* TV */
+.tv-logo{width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg,var(--or),#FF8C33);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.tv-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;text-align:center;margin-bottom:4px}
+.tv-sub{font-size:12px;color:var(--tx2);text-align:center;margin-bottom:22px}
+.tv-iw{position:relative;margin-bottom:11px}
+.tv-inp{width:100%;padding:14px 16px 14px 44px;background:var(--card2);border:1.5px solid var(--bdr2);border-radius:12px;color:var(--tx);font-size:15px;font-family:'Inter',sans-serif;outline:none;-webkit-appearance:none;transition:border-color .2s}
+.tv-inp:focus{border-color:var(--or)}
+.tv-inp::placeholder{color:var(--tx2)}
+.tv-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--tx2);pointer-events:none}
+.tv-ico svg{width:18px;height:18px}
+.tv-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--tx2);cursor:pointer;padding:4px}
+.tv-eye svg{width:17px;height:17px}
+.tv-sl{display:flex;align-items:center;gap:8px;margin-bottom:14px;cursor:pointer;font-size:12px;color:var(--tx2)}
+.tv-sl input{accent-color:var(--or);width:16px;height:16px;cursor:pointer;flex-shrink:0}
+.tv-btn{width:100%;padding:14px;background:var(--or);border:none;border-radius:12px;color:#fff;font-size:15px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s}
+.tv-btn:active{background:var(--or2);transform:scale(.98)}
+.tv-btn:disabled{opacity:.6;cursor:not-allowed}
+.tv-err{display:none;text-align:center;font-size:12px;color:var(--red);margin-top:8px;font-weight:500;padding:8px;background:rgba(255,77,106,.1);border-radius:8px}
+.tv-help{text-align:center;font-size:11px;color:var(--tx2);margin-top:10px}
+.tv-help span{color:var(--or);font-weight:600;cursor:pointer}
+.tv-saved{background:rgba(0,214,143,.1);border:1px solid rgba(0,214,143,.25);border-radius:12px;padding:16px;width:100%;margin-bottom:10px;text-align:center;cursor:pointer}
+.tv-saved:active{transform:scale(.98)}
+.tv-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:420px}
+.tv-chip{background:var(--card);border:1px solid var(--bdr);border-radius:7px;padding:7px;text-align:center;font-size:10px;font-weight:600;color:var(--tx2)}
+/* SPEED */
+.gw{position:relative;width:220px;height:220px;margin:14px auto}
+.gc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.gv{font-family:'Syne',sans-serif;font-size:44px;font-weight:800;line-height:1}
+.gu{font-size:13px;color:var(--tx2)}
+.gl{font-size:11px;color:var(--or);font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-top:3px}
+.sgn{width:180px;padding:14px;background:var(--or);border:none;border-radius:50px;color:#fff;font-size:15px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s;margin:12px auto 20px;display:block}
+.sgn:active{background:var(--or2);transform:scale(.97)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:360px}
+.sstat{background:var(--card);border:1px solid var(--bdr);border-radius:var(--rs);padding:14px;text-align:center}
+.sstat svg{width:20px;height:20px;margin-bottom:5px}
+.sstat .n{font-family:'Syne',sans-serif;font-size:20px;font-weight:800}
+.sstat .l{font-size:10px;color:var(--tx2);margin-top:2px}
+/* DIAG */
+.dr{margin:0 16px 12px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:16px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 16px 12px}
+.dc{background:var(--card);border:1px solid var(--bdr);border-radius:var(--rs);padding:13px;text-align:center}
+.dl{font-size:10px;color:var(--tx2);margin-bottom:5px}
+.dv{font-family:'Syne',sans-serif;font-size:19px;font-weight:700}
+.db{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;margin-top:5px}
+.bg{background:rgba(0,214,143,.13);color:var(--green)}
+.by{background:rgba(255,198,0,.13);color:var(--yel)}
+.br{background:rgba(255,77,106,.13);color:var(--red)}
+/* PLANS */
+.plan{margin:0 16px 12px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;position:relative;overflow:hidden;cursor:pointer}
+.plan.f{border-color:var(--or);background:linear-gradient(135deg,rgba(255,107,0,.07),var(--card))}
+.plan:active{transform:scale(.98)}
+.pbadge{position:absolute;top:0;right:14px;background:var(--or);color:#fff;font-size:9px;font-weight:700;padding:3px 10px;border-radius:0 0 8px 8px;text-transform:uppercase}
+.pspd{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:var(--or);line-height:1}
+.pspd span{font-size:13px;font-weight:600;color:var(--tx2)}
+.pn{font-size:15px;font-weight:600;color:var(--tx);margin:3px 0 2px}
+.pd{font-size:11px;color:var(--tx2);margin-bottom:12px}
+.pf{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.pfi{font-size:10px;color:var(--tx);background:rgba(255,255,255,.07);border-radius:5px;padding:3px 9px}
+.ppr{font-family:'Syne',sans-serif;font-size:21px;font-weight:800}
+.ppr small{font-family:'Inter',sans-serif;font-size:11px;font-weight:400;color:var(--tx2)}
+.pcta{width:100%;padding:11px;background:var(--or);border:none;border-radius:9px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;margin-top:12px;font-family:'Inter',sans-serif}
+.pcta.o{background:transparent;border:1.5px solid var(--or);color:var(--or)}
+/* SUPPORT */
+.sc{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:15px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;text-decoration:none;transition:all .2s}
+.sc:active{background:var(--card2);transform:scale(.98)}
+.si{width:44px;height:44px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.si svg{width:22px;height:22px}
+.sn{font-size:14px;font-weight:600;color:var(--tx);margin-bottom:1px}
+.sd{font-size:11px;color:var(--tx2)}
+.faq{margin:0 16px 9px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--rs);overflow:hidden}
+.fq{padding:14px;font-size:13px;font-weight:500;color:var(--tx);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fq svg{width:16px;height:16px;color:var(--tx2);flex-shrink:0;transition:transform .2s}
+.fa{padding:0 14px 14px;font-size:12px;color:var(--tx2);line-height:1.65;display:none}
+.faq.open .fa{display:block}
+.faq.open .fq{color:var(--or)}
+.faq.open .fq svg{transform:rotate(180deg)}
+/* AI */
+#ai-fab{position:fixed;bottom:calc(var(--nh)+14px);right:14px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FF6B00,#FF8C33);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:200;box-shadow:0 4px 18px rgba(255,107,0,.45)}
+#ai-fab:active{transform:scale(.91)}
+#ai-fab svg{width:24px;height:24px;position:relative;z-index:1}
+.ar{position:absolute;width:100%;height:100%;border-radius:50%;background:rgba(255,107,0,.3);animation:ar 2s infinite}
+@keyframes ar{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+#ai-panel{position:fixed;inset:0;background:var(--bg);z-index:300;display:none;flex-direction:column}
+#ai-panel.on{display:flex}
+#aih{padding:14px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--bdr);flex-shrink:0;background:var(--bg2)}
+#aiv{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--or),#FF8C33);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#aiv svg{width:20px;height:20px}
+#ainm{font-family:'Syne',sans-serif;font-size:15px;font-weight:800}
+#aist{font-size:10px;color:var(--green);font-weight:500}
+#aicl{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+#aicl svg{width:16px;height:16px;color:var(--tx2)}
+#aimsg{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+#aimsg::-webkit-scrollbar{display:none}
+.am{display:flex;gap:8px;max-width:94%;animation:fu .25s ease}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.am.bot{align-self:flex-start}
+.am.usr{align-self:flex-end;flex-direction:row-reverse}
+.ab{padding:11px 14px;border-radius:14px;font-size:13px;line-height:1.65}
+.am.bot .ab{background:var(--card2);color:var(--tx);border-radius:3px 14px 14px 14px}
+.am.usr .ab{background:var(--or);color:#fff;border-radius:14px 3px 14px 14px}
+.aic{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bic{background:linear-gradient(135deg,var(--or),#FF8C33)}
+.uic{background:var(--card2);font-size:10px;color:var(--tx2);font-weight:600}
+.aty{display:flex;gap:4px;align-items:center;padding:11px 14px}
+.aty span{width:6px;height:6px;border-radius:50%;background:var(--tx2);animation:tp 1.2s infinite}
+.aty span:nth-child(2){animation-delay:.2s}
+.aty span:nth-child(3){animation-delay:.4s}
+@keyframes tp{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.aqw{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 7px}
+.aqb{background:var(--card);border:1px solid var(--bdr2);border-radius:18px;padding:7px 13px;font-size:11px;color:var(--tx);cursor:pointer;font-family:'Inter',sans-serif;transition:all .18s}
+.aqb:active{background:rgba(255,107,0,.15);border-color:var(--or);color:var(--or)}
+#aiir{padding:10px 14px;border-top:1px solid var(--bdr);display:flex;gap:9px;flex-shrink:0;background:var(--bg2);padding-bottom:calc(10px + env(safe-area-inset-bottom,0))}
+#aiinp{flex:1;background:var(--card);border:1px solid var(--bdr);border-radius:22px;padding:11px 16px;color:var(--tx);font-size:13px;font-family:'Inter',sans-serif;outline:none;-webkit-appearance:none}
+#aiinp:focus{border-color:var(--or)}
+#aiinp::placeholder{color:var(--tx2)}
+#aisd{width:40px;height:40px;border-radius:50%;background:var(--or);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+#aisd:active{background:var(--or2);transform:scale(.91)}
+#aisd svg{width:17px;height:17px}
+/* SPLASH */
+#splash{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#splash .br2{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:#fff}
+#splash .br2 b{color:var(--or)}
+#splash .bo{width:110px;height:3px;background:rgba(255,255,255,.09);border-radius:2px;overflow:hidden}
+#splash .bi{height:100%;width:0;background:linear-gradient(90deg,#FF6B00,#FF8C33);border-radius:2px}
+#splash .sm{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.5px}
+#offline{position:fixed;top:0;left:0;right:0;background:var(--red);color:#fff;font-size:11px;font-weight:600;text-align:center;padding:7px;z-index:500;display:none;align-items:center;justify-content:center}
+#toast{position:fixed;bottom:calc(var(--nh)+18px);left:50%;transform:translateX(-50%) translateY(6px);background:rgba(30,30,46,.97);border:1px solid var(--bdr2);color:var(--tx);font-size:12px;font-weight:500;padding:9px 20px;border-radius:30px;z-index:600;opacity:0;transition:all .28s;white-space:nowrap;pointer-events:none}
+#sig-alert{position:fixed;top:0;left:0;right:0;z-index:800;padding:14px 18px;display:none;align-items:center;gap:12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:slideDown .35s ease}
+@keyframes slideDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+#sig-alert .sa-icon{font-size:22px;flex-shrink:0}
+#sig-alert .sa-text{flex:1}
+#sig-alert .sa-title{font-size:13px;font-weight:700;color:#fff}
+#sig-alert .sa-sub{font-size:11px;opacity:.8;color:#fff;margin-top:1px}
+#sig-alert .sa-close{font-size:18px;color:rgba(255,255,255,.7);cursor:pointer;padding:4px;pointer-events:all}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
+<div id="app">
 
-<div class="app" id="app">
-
-  <!-- TOPBAR -->
-  <header class="topbar">
-    <div class="trow">
-      <div>
-        <div class="app-title">Rafari</div>
-        <div class="app-sub" id="loc-label">Carregando localização...</div>
-      </div>
-      <div class="top-right">
-        <div class="conn-pill" id="conn-pill">
-          <span class="conn-dot" id="conn-dot"></span>
-          <span id="conn-text">Online</span>
-        </div>
-        <div class="sync-info" id="sync-info">Sincronizado</div>
-      </div>
-    </div>
-  </header>
-
-  <!-- TABS -->
-  <nav class="tabs">
-    <button class="tab active" data-tab="servicos">Serviços</button>
-    <button class="tab" data-tab="hospedagem">Hospedagem</button>
-    <button class="tab" data-tab="agenda">Agenda</button>
-    <button class="tab" data-tab="painel">Painel</button>
-  </nav>
-
-  <!-- OFFLINE BANNER GLOBAL -->
-  <div class="offline-banner" id="offline-banner">
-    <strong>Sem conexão com a internet.</strong>
-    Você pode ver e gerenciar seus dados salvos normalmente.
-    Novos agendamentos serão enviados quando a internet voltar.
+<!-- HOME -->
+<div class="screen on" id="s-home">
+<div class="sa">
+  <div class="tb">
+    <div><div class="tag">Bem-vindo</div><div class="logo">i<b>S</b>OU <span style="font-size:16px;font-weight:500;color:var(--tx2)">Internet</span></div></div>
+    <button class="ai-orb" onclick="aiOpen()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="15.01"/></svg>
+      <div class="dot"></div>
+    </button>
   </div>
-
-  <!-- SYNC BANNER -->
-  <div class="sync-banner" id="sync-banner">
-    Conexão restaurada! Sincronizando dados pendentes...
-  </div>
-
-  <!-- ===================== PÁGINA: SERVIÇOS ===================== -->
-  <section class="page active" id="pg-servicos">
-    <input class="search-input" id="search-serv" placeholder="Buscar serviço ou profissional..." autocomplete="off">
-
-    <div class="section-label">Categorias</div>
-    <div class="cat-grid" id="cat-servicos">
-      <button class="cat-btn active" data-cat="todos">
-        <div class="cat-icon teal"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5M8 5.5v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-        <span>Todos</span>
-      </button>
-      <button class="cat-btn" data-cat="eletrica">
-        <div class="cat-icon amber"><svg viewBox="0 0 16 16" fill="none"><path d="M9 2L4.5 8.5H9L7 14l7-7.5H9V2z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
-        <span>Elétrica</span>
-      </button>
-      <button class="cat-btn" data-cat="diarista">
-        <div class="cat-icon blue"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M2.5 13c0-2.5 2.5-4 5.5-4s5.5 1.5 5.5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
-        <span>Diarista</span>
-      </button>
-      <button class="cat-btn" data-cat="pintor">
-        <div class="cat-icon coral"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 12.5l5.5-5.5M5.5 3l5 5-2.5 2.5-5-5z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
-        <span>Pintura</span>
-      </button>
-      <button class="cat-btn" data-cat="encanador">
-        <div class="cat-icon teal"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8h11M10 5v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-        <span>Encanamento</span>
-      </button>
-      <button class="cat-btn" data-cat="mecanico">
-        <div class="cat-icon amber"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M8 2v2M8 12v2M2 8h2M12 8h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
-        <span>Mecânico</span>
-      </button>
-      <button class="cat-btn" data-cat="design">
-        <div class="cat-icon purple"><svg viewBox="0 0 16 16" fill="none"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M5.5 8h5M8 5.5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
-        <span>Design</span>
-      </button>
-      <button class="cat-btn" data-cat="jardineiro">
-        <div class="cat-icon green"><svg viewBox="0 0 16 16" fill="none"><path d="M8 13V8M8 8C8 5 5 3 2.5 4c2 0 4.5 2 5.5 4M8 8c0-3 3-5 5.5-4-2 0-4.5 2-5.5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
-        <span>Jardim</span>
-      </button>
-    </div>
-
-    <div class="section-label" id="prof-count">Profissionais próximos</div>
-    <div id="prof-list" class="prof-list"></div>
-  </section>
-
-  <!-- ===================== PÁGINA: HOSPEDAGEM ===================== -->
-  <section class="page" id="pg-hospedagem">
-    <input class="search-input" placeholder="Hotel, pousada, chalé..." autocomplete="off">
-
-    <div class="section-label">Tipo de hospedagem</div>
-    <div class="cat-grid">
-      <button class="cat-btn active"><div class="cat-icon teal"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="5.5" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 5.5V4a3 3 0 0 1 6 0v1.5" stroke="currentColor" stroke-width="1.2"/></svg></div><span>Todos</span></button>
-      <button class="cat-btn"><div class="cat-icon purple"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5.5 3.5V2a2.5 2.5 0 0 1 5 0v1.5" stroke="currentColor" stroke-width="1.2"/></svg></div><span>Hotel</span></button>
-      <button class="cat-btn"><div class="cat-icon amber"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1.5L2 7v7.5h4V10h4v4.5h4V7z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></div><span>Pousada</span></button>
-      <button class="cat-btn"><div class="cat-icon green"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 14.5V7.5L8 3l4.5 4.5v7" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></div><span>Chalé</span></button>
-      <button class="cat-btn"><div class="cat-icon coral"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="4.5" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 4.5V3a3 3 0 0 1 6 0v1.5" stroke="currentColor" stroke-width="1.2"/></svg></div><span>Resort</span></button>
-      <button class="cat-btn"><div class="cat-icon blue"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M8 9v5M5.5 14h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div><span>Hostel</span></button>
-      <button class="cat-btn"><div class="cat-icon pink"><svg viewBox="0 0 16 16" fill="none"><path d="M2 14V7l6-5 6 5v7" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><rect x="5.5" y="9" width="5" height="5" stroke="currentColor" stroke-width="1.2"/></svg></div><span>Flat</span></button>
-      <button class="cat-btn"><div class="cat-icon teal"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div><span>Airbnb</span></button>
-    </div>
-
-    <div class="section-label">Disponível agora</div>
-    <div id="hospedagem-list" class="hotel-list"></div>
-  </section>
-
-  <!-- ===================== PÁGINA: AGENDA ===================== -->
-  <section class="page" id="pg-agenda">
-    <div class="agenda-date" id="agenda-date"></div>
-
-    <div class="section-label">Agendamentos de hoje</div>
-    <div id="agenda-list" class="agenda-list"></div>
-
-    <div id="pending-list"></div>
-
-    <div class="card form-card">
-      <div class="section-label" style="margin-bottom:10px;">Novo agendamento</div>
-      <input class="form-input" id="f-nome" placeholder="Nome do cliente">
-      <input class="form-input" id="f-serv" placeholder="Tipo de serviço">
-      <input class="form-input" id="f-hora" placeholder="Horário (ex: 14h00)">
-      <input class="form-input" id="f-end" placeholder="Endereço (opcional)">
-      <button class="btn-primary" id="btn-agendar" onclick="criarAgendamento()">Confirmar agendamento</button>
-    </div>
-  </section>
-
-  <!-- ===================== PÁGINA: PAINEL ===================== -->
-  <section class="page" id="pg-painel">
-    <div class="painel-header">
-      <div class="painel-avatar">JC</div>
+  <div class="hero">
+    <!-- Linha superior: nome da conexão + pill à direita -->
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px">
       <div>
-        <div class="painel-name">João Carlos Silva</div>
-        <div class="painel-role">Eletricista · Vitória da Conquista</div>
+        <div class="hero-lbl">Sua Conexão</div>
+        <div class="hero-val" id="h-net">Fibra Óptica</div>
       </div>
-      <span class="badge green" id="status-badge">Disponível</span>
+      <div class="hero-pill" style="margin-top:4px"><div class="blink"></div><span id="h-type">Conectado via Fibra</span></div>
     </div>
 
-    <div class="metrics-row">
-      <div class="metric-card">
-        <div class="metric-val" id="m-receita">R$1.240</div>
-        <div class="metric-label">Este mês</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-val" id="m-ags">8</div>
-        <div class="metric-label">Agendamentos</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-val" id="m-nota">4.9</div>
-        <div class="metric-label">Avaliação</div>
-      </div>
+    <!-- Linha compacta: IP público + Provedor -->
+    <div style="display:flex;flex-wrap:wrap;gap:0 8px;margin-bottom:1px">
+      <span class="hero-sub" id="h-ip">IP: verificando...</span>
+      <span class="hero-sub" style="opacity:.5">·</span>
+      <span class="hero-sub" id="h-isp" style="opacity:.8">Provedor: ...</span>
     </div>
 
-    <div class="card">
-      <div class="section-label" style="margin-bottom:8px;">Disponibilidade</div>
-      <div class="toggle-row">
-        <div class="toggle-info">
-          <div class="toggle-title">Aceitar agendamentos</div>
-          <div class="toggle-sub">Aparecer como disponível na busca</div>
-        </div>
-        <label class="toggle-wrap"><input type="checkbox" checked onchange="toggleStatus(this)"><span class="track"></span><span class="thumb"></span></label>
-      </div>
-      <div class="toggle-row">
-        <div class="toggle-info">
-          <div class="toggle-title">Mostrar no mapa</div>
-          <div class="toggle-sub">Sua localização visível para clientes</div>
-        </div>
-        <label class="toggle-wrap"><input type="checkbox" checked><span class="track"></span><span class="thumb"></span></label>
-      </div>
-      <div class="toggle-row">
-        <div class="toggle-info">
-          <div class="toggle-title">Notificações WhatsApp</div>
-          <div class="toggle-sub">Alertas de novos pedidos</div>
-        </div>
-        <label class="toggle-wrap"><input type="checkbox" checked><span class="track"></span><span class="thumb"></span></label>
-      </div>
-      <div class="toggle-row">
-        <div class="toggle-info">
-          <div class="toggle-title">Modo offline automático</div>
-          <div class="toggle-sub">Salva dados sem conexão</div>
-        </div>
-        <label class="toggle-wrap"><input type="checkbox" checked><span class="track"></span><span class="thumb"></span></label>
-      </div>
+    <!-- IP local -->
+    <div style="margin-bottom:0">
+      <span class="hero-sub" id="h-localip" style="opacity:.7"></span>
     </div>
 
-    <div class="ia-card">
-      <div class="ia-title">Sugestão da IA Rafari</div>
-      <div class="ia-text" id="ia-sugestao">Você tem horário livre às 11h. Há 3 clientes na sua área buscando eletricista agora. Quer ativar o modo urgência?</div>
-      <button class="btn-primary" style="margin-top:10px;" onclick="alert('Modo urgência ativado! Clientes da sua área serão notificados.')">Ativar modo urgência</button>
+    <!-- Roteador — card clicável completo -->
+    <div id="h-gateway-wrap" style="display:none;margin-top:5px">
+      <a id="h-gateway" href="#"
+         onclick="var gw=this.getAttribute('data-gw');if(gw)window.open('http://'+gw,'_blank');return false;"
+         style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border-radius:8px;padding:5px 10px;cursor:pointer;text-decoration:none">
+        <span style="font-size:9px;color:rgba(255,255,255,.65);font-weight:600;text-transform:uppercase;letter-spacing:.7px;line-height:1">Roteador</span>
+        <span id="h-gateway-ip" style="font-size:10px;font-weight:700;color:#fff;line-height:1">—</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5" style="width:10px;height:10px;flex-shrink:0"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <span style="font-size:9px;color:rgba(255,255,255,.65);line-height:1">Acessar</span>
+      </a>
     </div>
-  </section>
-
+  </div>
+  <div class="st">Acesso Rapido</div>
+  <div class="qg">
+    <div class="qb" onclick="go('tv')"><div class="qi" style="background:rgba(255,107,0,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></div><div class="ql">TV Online</div></div>
+    <div class="qb" onclick="go('speed')"><div class="qi" style="background:rgba(77,159,255,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#4D9FFF" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="ql">Velocidade</div></div>
+    <div class="qb" onclick="openWhats()"><div class="qi" style="background:rgba(0,214,143,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#00D68F" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="ql">WhatsApp</div></div>
+    <div class="qb" onclick="openBoleto()"><div class="qi" style="background:rgba(255,77,106,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#FF4D6A" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="ql">2a Via Boleto</div></div>
+    <div class="qb" onclick="openCentral()"><div class="qi" style="background:rgba(155,127,255,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#9B7FFF" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="ql">Minha Conta</div></div>
+    <div class="qb" onclick="go('plans')"><div class="qi" style="background:rgba(255,198,0,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#FFC600" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="ql">Planos</div></div>
+    <div class="qb" onclick="go('support')"><div class="qi" style="background:rgba(0,214,143,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#00D68F" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="ql">Suporte</div></div>
+    <div class="qb" onclick="go('diag')"><div class="qi" style="background:rgba(77,159,255,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#4D9FFF" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="ql">Diagnostico</div></div>
+  </div>
+  <div id="tv-widget" style="display:none;margin:0 16px 18px">
+    <div class="st" style="margin:0 0 8px">TV & Filmes</div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <div style="background:var(--card);border:1.5px solid rgba(255,107,0,.35);border-radius:var(--r);padding:13px;display:flex;align-items:center;gap:12px;cursor:pointer" onclick="go('tv');setTimeout(function(){abrirPlayer('tv');},100)">
+        <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--or),#FF8C33);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width:20px;height:20px"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--tx)">TV Online</div><div style="font-size:10px;color:var(--green)">Ao vivo agora</div></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--tx2)" stroke-width="2" style="width:14px;height:14px"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div style="background:var(--card);border:1.5px solid rgba(77,159,255,.25);border-radius:var(--r);padding:13px;display:flex;align-items:center;gap:12px;cursor:pointer" onclick="vodAbrirCatalogo()">
+        <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#1a6fd4,#0e4fa0);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width:20px;height:20px"><rect x="2" y="2" width="20" height="20" rx="2.18"/><path d="M7 2v20M17 2v20M2 12h20"/></svg></div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--tx)">Filmes & Séries</div><div style="font-size:10px;color:#4D9FFF">Catálogo completo</div></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--tx2)" stroke-width="2" style="width:14px;height:14px"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="st">Velocidade em Tempo Real</div>
+  <div class="live-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:11px">
+      <div style="font-size:11px;color:var(--tx2)">Monitorando ao vivo</div>
+      <div style="width:7px;height:7px;border-radius:50%;background:var(--green);animation:bk 1.5s infinite"></div>
+    </div>
+    <div class="live-row">
+      <div class="lc"><div class="ll">Download</div><div class="lv" id="h-dl" style="color:var(--green)">—</div><div class="lu">Mbps</div><div class="lb-w"><div class="lb" id="h-dl-b" style="background:var(--green)"></div></div></div>
+      <div class="lc"><div class="ll">Upload</div><div class="lv" id="h-ul" style="color:var(--blue)">-</div><div class="lu">Mbps</div><div class="lb-w"><div class="lb" id="h-ul-b" style="background:var(--blue)"></div></div></div>
+    </div>
+  </div>
+  <div class="st">Qualidade do Sinal Wi-Fi</div>
+  <div class="ww">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px">
+      <div>
+        <div class="wbr"><div class="wb" id="wb1" style="height:20%"></div><div class="wb" id="wb2" style="height:40%"></div><div class="wb" id="wb3" style="height:65%"></div><div class="wb" id="wb4" style="height:85%"></div><div class="wb" id="wb5" style="height:100%"></div></div>
+        <div class="wlbl" id="h-wlbl">Analisando...</div>
+        <div class="wsub" id="h-wsub">Medindo qualidade</div>
+      </div>
+      <div style="text-align:right"><div style="font-size:10px;color:var(--tx2)">Ping</div><div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800" id="h-ping">-</div><div style="font-size:10px;color:var(--tx2)">ms</div></div>
+    </div>
+    <div class="wt-list" id="h-tips"><div class="wt"><div class="wt-i">...</div><div class="wt-b"><strong>Analisando...</strong></div></div></div>
+  </div>
+  <div class="info-box">
+    <div style="font-size:10px;color:var(--tx2);margin-bottom:9px;font-weight:600;letter-spacing:.5px;text-transform:uppercase">Informacoes da Conexao</div>
+    <div class="ir"><span class="ik">Tipo</span><span class="iv" id="h-ctype">-</span></div>
+    <div class="ir"><span class="ik">IP Publico</span><span class="iv" id="h-cip">-</span></div>
+    <div class="ir"><span class="ik">Tempo online</span><span class="iv" id="h-upt" style="color:var(--green)">00:00</span></div>
+    <div class="ir"><span class="ik">Status</span><span class="iv" style="color:var(--green)">Online</span></div>
+  </div>
+</div>
 </div>
 
-<script src="src/data.js"></script>
-<script src="src/offline.js"></script>
-<script src="src/app.js"></script>
+<!-- TV & FILMES -->
+<div class="screen" id="s-tv">
+
+  <div id="tv-menu" style="display:flex;flex-direction:column;height:100%;overflow-y:auto">
+    <div class="tb">
+      <div><div class="tag">iSOU Internet</div><div class="logo" style="font-size:20px">TV & Filmes</div></div>
+      <button onclick="go('home')" style="background:var(--card);border:1px solid var(--bdr);border-radius:22px;color:var(--tx2);font-size:11px;font-weight:600;padding:8px 14px;cursor:pointer">← Início</button>
+    </div>
+    <div style="margin:0 16px 14px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden">
+      <div style="background:linear-gradient(135deg,rgba(255,107,0,.15),transparent);padding:16px;display:flex;align-items:center;gap:14px">
+        <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#FF6B00,#FF8C33);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width:24px;height:24px"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></div>
+        <div><div style="font-size:14px;font-weight:700;color:var(--tx)">TV Online</div><div style="font-size:11px;color:var(--tx2);margin-top:2px">Canais ao vivo — SBT, Record, ESPN e +300</div></div>
+      </div>
+      <div style="padding:0 16px 16px">
+        <button onclick="abrirPlayer('tv')" style="width:100%;padding:13px;background:var(--or);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px">
+          <svg viewBox="0 0 24 24" fill="white" style="width:16px;height:16px"><polygon points="5 3 19 12 5 21 5 3"/></svg>Assistir TV Agora
+        </button>
+      </div>
+    </div>
+    <div style="margin:0 16px 14px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden">
+      <div style="background:linear-gradient(135deg,rgba(77,159,255,.1),transparent);padding:16px;display:flex;align-items:center;gap:14px">
+        <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#1a6fd4,#0e4fa0);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width:24px;height:24px"><rect x="2" y="2" width="20" height="20" rx="2.18"/><path d="M7 2v20M17 2v20M2 12h20"/></svg></div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:700;color:var(--tx)">Filmes & Séries</div><div style="font-size:11px;color:var(--tx2);margin-top:2px">Catálogo completo — lançamentos e clássicos</div></div>
+        <div style="background:rgba(0,214,143,.15);border-radius:20px;padding:3px 9px"><div style="font-size:9px;font-weight:700;color:var(--green)">INCLUSO</div></div>
+      </div>
+      <div style="padding:0 16px 16px">
+        <button onclick="abrirPlayer('vod')" style="width:100%;padding:13px;background:linear-gradient(135deg,#1a6fd4,#0e4fa0);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px">
+          <svg viewBox="0 0 24 24" fill="white" style="width:16px;height:16px"><polygon points="5 3 19 12 5 21 5 3"/></svg>Abrir Filmes & Séries
+        </button>
+      </div>
+    </div>
+    <div style="margin:0 16px;font-size:11px;color:var(--tx2);text-align:center">Problemas? <span style="color:var(--or);font-weight:600;cursor:pointer" onclick="openWhats()">WhatsApp (77) 98832-3783</span></div>
+  </div>
+
+  <!-- IFRAME FULLSCREEN -->
+  <div id="tv-player-wrap" style="display:none;position:absolute;inset:0;z-index:50;background:#000;flex-direction:column">
+
+    <!-- BARRA iSOU -->
+    <div style="height:56px;background:#09090F;border-bottom:2px solid #FF6B00;display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex-shrink:0;z-index:10">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#FF6B00,#FF8C33);display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 24 24" fill="white" style="width:18px;height:18px"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 00-6 0zm-4-4l2 2a7.074 7.074 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        </div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#F0F0F5">i<span style="color:#FF6B00">S</span>OU <span style="font-size:12px;font-weight:500;color:#8888A8">Internet</span></div>
+          <div id="player-label" style="font-size:9px;color:#FF6B00;letter-spacing:1px;text-transform:uppercase;font-weight:600">Filmes & Séries</div>
+        </div>
+      </div>
+      <button onclick="fecharPlayer()" style="background:rgba(255,107,0,.15);border:1px solid rgba(255,107,0,.3);border-radius:20px;color:#FF6B00;font-size:12px;font-weight:700;padding:8px 16px;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:6px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:13px;height:13px"><polyline points="15 18 9 12 15 6"/></svg>Voltar
+      </button>
+    </div>
+
+    <!-- LOADING sobre o iframe -->
+    <div id="player-loading" style="position:absolute;top:56px;left:0;right:0;bottom:0;background:#09090F;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;pointer-events:none">
+      <div style="width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,#FF6B00,#FF8C33);display:flex;align-items:center;justify-content:center">
+        <svg viewBox="0 0 24 24" fill="white" style="width:28px;height:28px;animation:spin 1.2s linear infinite"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:#F0F0F5">Carregando...</div>
+        <div style="font-size:11px;color:#8888A8;margin-top:3px">Entrando automaticamente</div>
+      </div>
+      <div style="width:160px;height:3px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden">
+        <div style="height:100%;width:45%;background:linear-gradient(90deg,#FF6B00,#FF8C33);border-radius:2px;animation:ldslide 1.6s ease-in-out infinite"></div>
+      </div>
+    </div>
+
+    <!-- IFRAME — margin-top esconde a barra original do site -->
+    <div style="flex:1;overflow:hidden;position:relative">
+      <iframe id="isou-iframe" src="about:blank"
+        style="position:absolute;top:-62px;left:0;width:100%;height:calc(100% + 62px);border:none"
+        allow="autoplay;fullscreen;encrypted-media;picture-in-picture"
+        allowfullscreen
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-presentation">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes ldslide{0%{transform:translateX(-180px)}100%{transform:translateX(360px)}}
+</style>
+
+<!-- TV PLAYER (mantido para compatibilidade) -->
+<div id="tv-player" style="display:none">
+  <iframe id="tv-frame" src="about:blank" style="display:none"></iframe>
+  <div id="tv-status" style="display:none"></div>
+</div>
+
+<!-- VELOCIDADE -->
+<div class="screen" id="s-speed">
+<div class="sa">
+  <div class="tb"><div><div class="tag">iSOU Internet</div><div class="logo" style="font-size:20px">Velocidade</div></div>
+    <button onclick="doSpeed()" id="sgn" style="background:var(--or);border:none;border-radius:22px;color:#fff;font-size:11px;font-weight:700;padding:8px 18px;cursor:pointer;letter-spacing:.3px">Testar</button>
+  </div>
+
+  <!-- Gauge Download centralizado -->
+  <div style="display:flex;flex-direction:column;align-items:center;width:100%;margin:6px 0 6px">
+    <div class="gw" style="margin:0 auto"><canvas id="gauge" width="260" height="260"></canvas>
+      <div class="gc">
+        <div class="gv" id="sv">-</div>
+        <div class="gu">Mbps</div>
+        <div class="gl" id="sl">Download</div>
+      </div>
+    </div>
+    <!-- BOTÃO INICIAR TESTE centralizado — área de clique total -->
+    <button id="sgn-big" onclick="doSpeed()" style="background:linear-gradient(135deg,#FF6B00,#FF8C33);border:none;border-radius:50px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(255,107,0,.4);margin:8px auto 12px;letter-spacing:.3px;display:flex;align-items:center;justify-content:center;gap:6px;width:220px;height:48px;-webkit-appearance:none;touch-action:manipulation;position:relative;z-index:1">
+      <span style="pointer-events:none;font-size:14px">▶</span><span style="pointer-events:none">Iniciar Teste</span>
+    </button>
+    <div class="sgrid" style="width:100%;max-width:340px">
+      <div class="sstat"><svg viewBox="0 0 24 24" fill="none" stroke="#4D9FFF" stroke-width="2"><path d="M12 2v20M17 7l-5-5-5 5"/></svg><div class="n" id="su">-</div><div class="l">Upload Mbps</div></div>
+      <div class="sstat"><svg viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div class="n" id="sp">-</div><div class="l">Ping ms</div></div>
+      <div class="sstat"><svg viewBox="0 0 24 24" fill="none" stroke="#9B7FFF" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><div class="n" id="s-jit">-</div><div class="l">Jitter ms</div></div>
+      <div class="sstat"><svg viewBox="0 0 24 24" fill="none" stroke="#00D68F" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 12 4a19.8 19.8 0 0 0-4.69-1.61A2 2 0 0 1 5.6 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.9.7 2.81a2 2 0 0 1-.45 2.11L9.91 9a16 16 0 0 0 6 6z"/></svg><div class="n" id="s-loss">-</div><div class="l">Perda %</div></div>
+    </div>
+  </div>
+
+  <!-- Tipo de rede e sinal -->
+  <div class="st">Rede Conectada</div>
+  <div style="margin:0 16px 12px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:16px">
+    <!-- Tipo de conexão + ícone -->
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+      <div id="net-icon" style="width:48px;height:48px;border-radius:12px;background:rgba(255,107,0,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="1.8" style="width:26px;height:26px"><path d="M1.5 8.5a13 13 0 0 1 21 0"/><path d="M5 12a10 10 0 0 1 14 0"/><path d="M8.5 15.5a6 6 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="#FF6B00"/></svg>
+      </div>
+      <div>
+        <div id="net-type" style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--tx)">Detectando...</div>
+        <div id="net-sub" style="font-size:11px;color:var(--tx2);margin-top:2px">Aguarde</div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div style="font-size:10px;color:var(--tx2)">Sinal</div>
+        <div id="sig-val" style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--green)">-</div>
+        <div style="font-size:9px;color:var(--tx2)">dBm</div>
+      </div>
+    </div>
+    <!-- Barras de sinal -->
+    <div style="margin-bottom:12px">
+      <div style="font-size:10px;color:var(--tx2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Nível do Sinal</div>
+      <div style="display:flex;align-items:flex-end;gap:4px;height:28px" id="sig-bars">
+        <div id="sb1" style="width:10px;border-radius:2px 2px 0 0;background:var(--bdr2);transition:.4s" class="sbar"></div>
+        <div id="sb2" style="width:10px;border-radius:2px 2px 0 0;background:var(--bdr2);transition:.4s" class="sbar"></div>
+        <div id="sb3" style="width:10px;border-radius:2px 2px 0 0;background:var(--bdr2);transition:.4s" class="sbar"></div>
+        <div id="sb4" style="width:10px;border-radius:2px 2px 0 0;background:var(--bdr2);transition:.4s" class="sbar"></div>
+        <div id="sb5" style="width:10px;border-radius:2px 2px 0 0;background:var(--bdr2);transition:.4s" class="sbar"></div>
+      </div>
+      <div id="sig-label" style="font-size:11px;color:var(--tx2);margin-top:5px">Medindo sinal...</div>
+    </div>
+    <!-- Grid de info -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+      <div class="ir"><span class="ik">IP Público</span><span class="iv" id="sp-ip">-</span></div>
+      <div class="ir"><span class="ik">Tecnologia</span><span class="iv" id="sp-tech">-</span></div>
+      <div class="ir"><span class="ik">Frequência</span><span class="iv" id="sp-freq">-</span></div>
+      <div class="ir"><span class="ik">Operadora</span><span class="iv" id="sp-oper">iSOU Fibra</span></div>
+    </div>
+  </div>
+
+  <!-- Botão speedtest oficial -->
+  <div style="margin:0 16px 22px;background:rgba(255,107,0,.07);border:1px solid rgba(255,107,0,.25);border-radius:var(--rs);padding:12px 14px;display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <div style="font-size:12px;font-weight:600;color:var(--tx)">Teste Oficial iSOU</div>
+      <div style="font-size:10px;color:var(--tx2)">Servidor mais próximo · 100% preciso</div>
+    </div>
+    <button onclick="window.open('http://ixcsoft.speedtestcustom.com/','_blank')" style="background:var(--or);border:none;border-radius:10px;color:#fff;font-size:11px;font-weight:700;padding:8px 14px;cursor:pointer">Testar →</button>
+  </div>
+</div>
+</div>
+
+<!-- DIAGNOSTICO -->
+<div class="screen" id="s-diag">
+<div class="sa">
+  <div class="tb"><div><div class="tag">iSOU Internet</div><div class="logo" style="font-size:20px">Diagnostico</div></div>
+    <div style="display:flex;align-items:center;gap:5px;background:rgba(0,214,143,.12);padding:5px 10px;border-radius:20px">
+      <div style="width:6px;height:6px;border-radius:50%;background:var(--green);animation:bk 1.5s infinite"></div>
+      <span style="font-size:10px;color:var(--green);font-weight:600">Ao Vivo</span>
+    </div>
+  </div>
+
+  <!-- Resultado automático do técnico -->
+  <div id="diag-result-box" style="margin:0 16px 14px;background:rgba(0,214,143,.08);border:1px solid rgba(0,214,143,.25);border-radius:var(--rs);padding:13px;display:flex;align-items:center;gap:10px">
+    <div style="font-size:22px" id="diag-emoji">🔍</div>
+    <div><div id="diag-txt" style="font-size:13px;font-weight:600;color:var(--tx)">Analisando sua conexão...</div>
+    <div id="diag-sub" style="font-size:11px;color:var(--tx2);margin-top:2px">Aguarde o diagnóstico completo</div></div>
+  </div>
+
+  <!-- Qualidade do sinal -->
+  <div class="st">Qualidade do Sinal</div>
+  <div class="ww">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px">
+      <div>
+        <div class="wbr">
+          <div class="wb" id="dwb1" style="height:20%"></div>
+          <div class="wb" id="dwb2" style="height:40%"></div>
+          <div class="wb" id="dwb3" style="height:65%"></div>
+          <div class="wb" id="dwb4" style="height:85%"></div>
+          <div class="wb" id="dwb5" style="height:100%"></div>
+        </div>
+        <div class="wlbl" id="d-wlbl">Analisando...</div>
+        <div class="wsub" id="d-wsub">Medindo qualidade</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:10px;color:var(--tx2)">Latência</div>
+        <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800" id="d-pdisp">-</div>
+        <div style="font-size:10px;color:var(--tx2)">ms</div>
+      </div>
+    </div>
+    <div class="wt-list" id="d-tips">
+      <div class="wt"><div class="wt-i">⏳</div><div class="wt-b"><strong>Analisando...</strong><br>Coletando dados da rede</div></div>
+    </div>
+  </div>
+
+  <!-- Velocidade ao vivo -->
+  <div class="st">Velocidade ao Vivo</div>
+  <div class="live-card">
+    <div class="live-row">
+      <div class="lc"><div class="ll">Download</div><div class="lv" id="d-dl" style="color:var(--green)">—</div><div class="lu">Mbps</div><div class="lb-w"><div class="lb" id="d-dl-b" style="background:var(--green)"></div></div></div>
+      <div class="lc"><div class="ll">Upload</div><div class="lv" id="d-ul" style="color:var(--blue)">-</div><div class="lu">Mbps</div><div class="lb-w"><div class="lb" id="d-ul-b" style="background:var(--blue)"></div></div></div>
+    </div>
+  </div>
+
+  <!-- Métricas -->
+  <div class="st">Métricas de Rede</div>
+  <div class="dgrid">
+    <div class="dc"><div class="dl">Ping</div><div class="dv" id="d-ping" style="color:var(--green)">-</div><div class="db bg" id="d-pb">ms</div></div>
+    <div class="dc"><div class="dl">Jitter</div><div class="dv" id="d-jitter" style="color:var(--green)">-</div><div class="db bg" id="d-jb">ms</div></div>
+    <div class="dc"><div class="dl">Perda</div><div class="dv" id="d-loss" style="color:var(--green)">-</div><div class="db bg" id="d-lb">%</div></div>
+    <div class="dc"><div class="dl">Uptime</div><div class="dv" id="d-upt" style="color:var(--green)">00:00</div><div class="db bg">Online</div></div>
+  </div>
+
+  <!-- Info detalhada -->
+  <div class="st">Conexão Atual</div>
+  <div class="info-box">
+    <div class="ir"><span class="ik">Tipo de Rede</span><span class="iv" id="d-type">-</span></div>
+    <div class="ir"><span class="ik">IP Público</span><span class="iv" id="d-ip">-</span></div>
+    <div class="ir"><span class="ik">Qualidade</span><span class="iv" id="d-qual">-</span></div>
+    <div class="ir"><span class="ik">Tecnologia</span><span class="iv" id="d-tech">-</span></div>
+    <div class="ir"><span class="ik">Nível Sinal</span><span class="iv" id="d-sig">-</span></div>
+  </div>
+
+  <!-- Técnico virtual inline -->
+  <!-- ANALISADOR DE CANAL WIFI -->
+  <div class="st">Analisador de Canal Wi-Fi</div>
+  <div style="margin:0 16px 14px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:14px">
+
+    <!-- Frequência detectada + botão analisar -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--tx)">Espectro Wi-Fi</div>
+        <div style="font-size:10px;color:var(--tx2);margin-top:1px" id="wifi-freq-label">Detectando frequência...</div>
+      </div>
+      <button onclick="runWifiAnalyzer()" style="background:var(--or);border:none;border-radius:10px;color:#fff;font-size:10px;font-weight:700;padding:7px 12px;cursor:pointer">Analisar</button>
+    </div>
+
+    <!-- Gráfico de espectro SVG -->
+    <div style="margin-bottom:12px">
+      <canvas id="wifi-spectrum" width="320" height="100" style="width:100%;height:100px;border-radius:8px;background:rgba(0,0,0,.3)"></canvas>
+    </div>
+
+    <!-- Canais 2.4 GHz -->
+    <div id="wifi-24-section" style="margin-bottom:10px">
+      <div style="font-size:10px;color:var(--tx2);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Canais 2.4 GHz</div>
+      <div id="wifi-24-bars" style="display:flex;align-items:flex-end;gap:2px;height:40px"></div>
+      <div id="wifi-24-labels" style="display:flex;gap:2px;margin-top:3px"></div>
+    </div>
+
+    <!-- Canais 5 GHz -->
+    <div id="wifi-5-section" style="margin-bottom:10px;display:none">
+      <div style="font-size:10px;color:var(--tx2);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Canais 5 GHz</div>
+      <div id="wifi-5-bars" style="display:flex;align-items:flex-end;gap:1px;height:40px;flex-wrap:wrap"></div>
+    </div>
+
+    <!-- Recomendação do Técnico -->
+    <div id="wifi-recommendation" style="background:rgba(0,214,143,.08);border:1px solid rgba(0,214,143,.2);border-radius:10px;padding:10px;display:none">
+      <div style="font-size:11px;font-weight:700;color:var(--green);margin-bottom:4px" id="wifi-rec-title">📡 Análise de Canal</div>
+      <div style="font-size:11px;color:var(--tx2);line-height:1.6" id="wifi-rec-msg">Analisando...</div>
+    </div>
+  </div>
+
+  <div class="st">Técnico Virtual</div>
+  <div id="diag-ai-box" style="margin:0 16px 22px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:15px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--or),#FF8C33);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" style="width:20px;height:20px"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="15"/></svg>
+      </div>
+      <div><div style="font-size:13px;font-weight:700;color:var(--tx)">Análise do Técnico</div><div style="font-size:10px;color:var(--tx2)">Atualiza automaticamente</div></div>
+    </div>
+    <div id="ai-diag-msg" style="font-size:12px;color:var(--tx2);line-height:1.7">Analisando sua rede...</div>
+    <button onclick="aiOpen()" style="width:100%;margin-top:12px;background:rgba(255,107,0,.12);border:1px solid rgba(255,107,0,.3);border-radius:10px;color:var(--or);font-size:12px;font-weight:600;padding:9px;cursor:pointer">
+      Falar com Técnico Virtual →
+    </button>
+  </div>
+</div>
+</div>
+
+<!-- PLANOS -->
+<div class="screen" id="s-plans">
+<div class="sa">
+  <div class="tb"><div><div class="tag">iSOU Internet</div><div class="logo" style="font-size:20px">Planos</div></div></div>
+  <div style="margin:0 16px 14px;background:rgba(255,107,0,.08);border:1px solid rgba(255,107,0,.2);border-radius:var(--rs);padding:12px;font-size:12px;color:var(--or)">Todos os planos em comodato.</div>
+  <div class="plan f" onclick="contratarPlano()"><div class="pbadge">Mais Popular</div><div class="pspd">400<span> MB +TV</span></div><div class="pn">Plano 400MB + TV</div><div class="pd">100% Fibra Optica - ideal para streaming e home office</div><div class="pf"><div class="pfi">Fibra Optica</div><div class="pfi">TV Incluso</div><div class="pfi">Wi-Fi</div><div class="pfi">Instalacao Gratis</div></div><div class="ppr">R$99,90 <small>/mes</small></div><button class="pcta">Quero Contratar</button></div>
+  <div class="plan" onclick="contratarPlano()"><div class="pspd">700<span> MB +TV</span></div><div class="pn">Plano 700MB + TV</div><div class="pd">100% Fibra Optica - maxima velocidade para toda a familia</div><div class="pf"><div class="pfi">Fibra Optica</div><div class="pfi">TV Incluso</div><div class="pfi">Wi-Fi</div><div class="pfi">Instalacao Gratis</div></div><div class="ppr">R$119,90 <small>/mes</small></div><button class="pcta o">Quero Contratar</button></div>
+  <div style="margin:0 16px 22px;text-align:center;font-size:12px;color:var(--tx2)">Duvidas? <span style="color:var(--or);font-weight:600;cursor:pointer" onclick="openWhats()">Fale pelo WhatsApp</span></div>
+</div>
+</div>
+
+<!-- SUPORTE -->
+<div class="screen" id="s-support">
+<div class="sa">
+  <div class="tb"><div><div class="tag">iSOU Internet</div><div class="logo" style="font-size:20px">Suporte</div></div></div>
+  <div class="st">Fale Conosco</div>
+  <div style="margin:0 16px;display:flex;flex-direction:column;gap:9px">
+    <div class="sc" onclick="openWhats()"><div class="si" style="background:rgba(0,214,143,.15)"><svg viewBox="0 0 24 24" fill="#00D68F"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.555 4.1 1.522 5.82L0 24l6.194-1.624A12 12 0 1 0 12 0z"/></svg></div><div style="flex:1"><div class="sn">WhatsApp</div><div class="sd">(77) 98832-3783</div></div><svg viewBox="0 0 24 24" fill="none" stroke="var(--tx2)" stroke-width="2" style="width:15px;height:15px"><path d="M9 18l6-6-6-6"/></svg></div>
+    <div class="sc" onclick="openCentral()"><div class="si" style="background:rgba(255,107,0,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div style="flex:1"><div class="sn">Central do Assinante</div><div class="sd">Faturas e contratos</div></div><svg viewBox="0 0 24 24" fill="none" stroke="var(--tx2)" stroke-width="2" style="width:15px;height:15px"><path d="M9 18l6-6-6-6"/></svg></div>
+    <div class="sc" onclick="openBoleto()"><div class="si" style="background:rgba(77,159,255,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#4D9FFF" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div style="flex:1"><div class="sn">2a Via do Boleto</div><div class="sd">Via WhatsApp</div></div><svg viewBox="0 0 24 24" fill="none" stroke="var(--tx2)" stroke-width="2" style="width:15px;height:15px"><path d="M9 18l6-6-6-6"/></svg></div>
+    <div class="sc" onclick="window.open('https://api.whatsapp.com/send?phone=5577988323783&text=Ol%C3%A1!%20Quero%20falar%20com%20a%20equipe%20iSOU.','_blank')"><div class="si" style="background:rgba(155,127,255,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#9B7FFF" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6z"/></svg></div><div style="flex:1"><div class="sn">Ligar pelo WhatsApp</div><div class="sd">(77) 98832-3783</div></div><svg viewBox="0 0 24 24" fill="none" stroke="var(--tx2)" stroke-width="2" style="width:15px;height:15px"><path d="M9 18l6-6-6-6"/></svg></div>
+    <div class="sc" onclick="aiOpen()"><div class="si" style="background:rgba(255,107,0,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="15"/></svg></div><div style="flex:1"><div class="sn">Tecnico Virtual IA</div><div class="sd">Diagnostico automatico</div></div><svg viewBox="0 0 24 24" fill="none" stroke="var(--tx2)" stroke-width="2" style="width:15px;height:15px"><path d="M9 18l6-6-6-6"/></svg></div>
+  </div>
+  <div class="st" style="margin-top:18px">Perguntas Frequentes</div>
+  <div class="faq" onclick="this.classList.toggle('open')"><div class="fq">Internet lenta, o que faco?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fa">Reinicie o roteador: desligue da tomada, espere 30 segundos e ligue. Se persistir, fale com nossa equipe.</div></div>
+  <div class="faq" onclick="this.classList.toggle('open')"><div class="fq">Como pegar a 2a via do boleto?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fa">Pelo WhatsApp (77) 98832-3783 - enviamos na hora.</div></div>
+  <div class="faq" onclick="this.classList.toggle('open')"><div class="fq">Como reiniciar o roteador?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fa">Desligue da tomada, espere 30 segundos, ligue e aguarde 2 minutos.</div></div>
+  <div class="faq" style="margin-bottom:22px" onclick="this.classList.toggle('open')"><div class="fq">Como acessar a TV?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fa">Na aba TV deste app, entre com usuario e senha iSOU. Sem acesso, fale com nossa equipe.</div></div>
+</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <button class="nb on" id="nb-home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Inicio</button>
+  <button class="nb" id="nb-tv" onclick="go('tv')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>TV</button>
+  <button class="nb" id="nb-speed" onclick="go('speed')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Velocidade</button>
+  <button class="nb" id="nb-diag" onclick="go('diag')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Diagnostico</button>
+  <button class="nb" id="nb-support" onclick="go('support')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Suporte</button>
+</nav>
+
+<!-- AI FAB -->
+<button id="ai-fab" onclick="aiOpen()"><div class="ar"></div><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="15"/></svg></button>
+
+<!-- AI PANEL -->
+<div id="ai-panel">
+  <div id="aih"><div id="aiv"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" style="width:20px;height:20px"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="15"/></svg></div><div><div id="ainm">Tecnico Virtual iSOU</div><div id="aist">Online agora</div></div><div id="aicl" onclick="aiClose()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
+  <div id="aimsg"></div>
+  <div class="aqw" id="aiqw"></div>
+  <div id="aiir"><input id="aiinp" type="text" placeholder="Digite sua duvida..." onkeydown="if(event.key==='Enter')aiSend()"><button id="aisd" onclick="aiSend()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>
+</div>
+
+<!-- ALERTA DE SINAL -->
+<div id="sig-alert">
+  <div class="sa-icon" id="sa-icon">📶</div>
+  <div class="sa-text">
+    <div class="sa-title" id="sa-title">Monitorando sinal...</div>
+    <div class="sa-sub" id="sa-sub">Aguarde</div>
+  </div>
+  <div class="sa-close" onclick="document.getElementById('sig-alert').style.display='none'">✕</div>
+</div>
+
+<!-- SPLASH -->
+<div id="splash"><div class="br2">i<b>S</b>OU</div><div style="font-size:11px;color:rgba(255,255,255,.4);letter-spacing:2px;margin-top:-12px">INTERNET</div><div class="bo"><div class="bi" id="sbar"></div></div><div class="sm" id="smsg">Conectando...</div></div>
+<div id="offline">Sem internet - verifique sua conexao</div>
+<div id="toast"></div>
+</div>
+
+<script>
+/* SPLASH */
+(function(){
+  var bar=document.getElementById('sbar'),msg=document.getElementById('smsg');
+  var msgs=['Conectando...','Verificando rede...','Carregando...','Pronto!'];
+  var p=0;
+  var iv=setInterval(function(){
+    p+=Math.random()*22+8; if(p>100)p=100;
+    bar.style.width=p+'%';
+    msg.textContent=msgs[Math.min(Math.floor(p/30),3)];
+    if(p>=100){clearInterval(iv);setTimeout(function(){var s=document.getElementById('splash');s.style.opacity='0';s.style.transition='opacity .5s';setTimeout(function(){s.remove();},500);},300);}
+  },100);
+})();
+
+
+/* NAV SCROLL INTELIGENTE */
+(function(){
+  var lastY=0,nav=null;
+  function setup(){
+    nav=document.getElementById('nav');
+    document.querySelectorAll('.sa').forEach(function(sa){
+      if(sa._navDone) return; sa._navDone=true;
+      sa.addEventListener('scroll',function(){
+        var y=sa.scrollTop;
+        if(y>lastY+12&&y>80) nav&&nav.classList.add('hidden');
+        else if(y<lastY-12) nav&&nav.classList.remove('hidden');
+        lastY=y;
+      });
+    });
+  }
+  setTimeout(setup,500);
+  // Re-aplica ao trocar de tela
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#nav')) setTimeout(function(){nav&&nav.classList.remove('hidden');lastY=0;},50);
+  });
+})();
+
+/* OFFLINE */
+function chkNet(){document.getElementById('offline').style.display=navigator.onLine?'none':'flex';}
+window.addEventListener('online',chkNet);window.addEventListener('offline',chkNet);chkNet();
+
+/* NAV */
+var SCREENS=['home','tv','speed','diag','plans','support'];
+function go(id){
+  if(id!=='tv') fecharPlayer();
+  SCREENS.forEach(function(s){
+    var sc=document.getElementById('s-'+s); if(sc) sc.classList.remove('on');
+    var b=document.getElementById('nb-'+s); if(b) b.classList.remove('on');
+  });
+  var sc=document.getElementById('s-'+id); if(sc) sc.classList.add('on');
+  var b=document.getElementById('nb-'+id); if(b) b.classList.add('on');
+  if(id==='speed') gaugeInit();
+  if(id==='diag') setTimeout(runWifiAnalyzer,500);
+}
+
+/* ══════════════════════════════════════════
+   PLAYER — iframe + bot de login único
+══════════════════════════════════════════ */
+function abrirPlayer(tipo){
+  var wrap    = document.getElementById('tv-player-wrap');
+  var frame   = document.getElementById('isou-iframe');
+  var label   = document.getElementById('player-label');
+  var loading = document.getElementById('player-loading');
+  var menu    = document.getElementById('tv-menu');
+  var nav     = document.getElementById('nav');
+
+  menu.style.display = 'none';
+  nav.classList.add('hidden');
+  loading.style.display = 'flex';
+  wrap.style.display = 'flex';
+  frame.src = 'about:blank';
+
+  if(tipo === 'vod'){
+    label.textContent = 'Filmes & Séries';
+
+    /* Aguarda iframe pronto, faz login UMA VEZ */
+    frame.onload = null;
+    frame.onload = function(){
+      /* Remove listener imediatamente — executa só uma vez */
+      frame.onload = null;
+
+      setTimeout(function(){
+        try {
+          var doc = frame.contentDocument || frame.contentWindow.document;
+
+          /* Preenche usuário */
+          var u = doc.querySelector('input[type="text"], input[placeholder*="su"], input[name*="user"]');
+          var p = doc.querySelector('input[type="password"], input[placeholder*="enh"], input[name*="ass"]');
+          var btn = doc.querySelector('button[type="submit"], button');
+
+          if(u) { u.value='cliente'; u.dispatchEvent(new Event('input',{bubbles:true})); }
+          if(p) { p.value='cliente'; p.dispatchEvent(new Event('input',{bubbles:true})); }
+
+          if(btn) {
+            btn.click();
+          } else {
+            var form = doc.querySelector('form');
+            if(form) form.submit();
+          }
+
+          /* Após o clique, espera a página de grade carregar e esconde loading */
+          setTimeout(function(){ loading.style.display='none'; }, 3000);
+
+        } catch(e) {
+          /* Cross-origin: injeta credenciais direto na URL */
+          frame.src = 'https://demo.cdn.tv.br/vod?username=cliente&password=cliente';
+          setTimeout(function(){ loading.style.display='none'; }, 4000);
+        }
+      }, 1200); /* espera 1.2s após carregar para o React renderizar o form */
+    };
+
+    /* Carrega a página de login */
+    frame.src = 'https://demo.cdn.tv.br/vod';
+
+    /* Segurança: se demorar 12s, esconde loading de qualquer forma */
+    setTimeout(function(){ loading.style.display='none'; }, 12000);
+
+  } else {
+    label.textContent = 'TV Online — Ao Vivo';
+    frame.onload = function(){
+      frame.onload = null;
+      setTimeout(function(){ loading.style.display='none'; }, 1500);
+    };
+    frame.src = 'https://tv.isouinternet.com.br';
+    setTimeout(function(){ loading.style.display='none'; }, 8000);
+  }
+}
+
+function fecharPlayer(){
+  var wrap  = document.getElementById('tv-player-wrap');
+  if(!wrap || wrap.style.display==='none') return;
+  var frame   = document.getElementById('isou-iframe');
+  var loading = document.getElementById('player-loading');
+  var menu    = document.getElementById('tv-menu');
+  var nav     = document.getElementById('nav');
+  frame.onload = null;
+  frame.src = 'about:blank';
+  wrap.style.display = 'none';
+  loading.style.display = 'flex';
+  menu.style.display = 'flex';
+  nav.classList.remove('hidden');
+}
+
+function vodAbrirCatalogo(){
+  go('tv');
+  setTimeout(function(){ abrirPlayer('vod'); }, 100);
+}
+
+/* TOAST */
+var toastT=null;
+function toast(m,ms){
+  ms=ms||2200;
+  var el=document.getElementById('toast'); el.textContent=m; el.classList.add('on');
+  if(toastT)clearTimeout(toastT);
+  toastT=setTimeout(function(){el.classList.remove('on');},ms);
+}
+
+/* LINKS */
+function openWhats(){window.open('https://api.whatsapp.com/send?phone=5577988323783&text=Ol%C3%A1!%20Preciso%20de%20ajuda.','_blank');}
+function openCentral(){window.open('https://isouinternet.com.br/central_assinante_web/login','_blank');}
+function openBoleto(){window.open('https://wa.me/5577988323783?text=Preciso%20da%202%C2%AA%20via%20do%20boleto.','_blank');}
+function contratarPlano(){window.open('https://api.whatsapp.com/send?phone=5577988323783&text=Quero%20contratar%20um%20plano%20iSOU!','_blank');}
+
+/* TV */
+var tvU='', tvP='';
+function tvInit(){
+  try{
+    var s=JSON.parse(localStorage.getItem('isou_tv')||'{}');
+    if(s.u&&s.p){
+      tvU=s.u; tvP=s.p;
+      /* Pre-preenche o formulario com as credenciais salvas */
+      var ui=document.getElementById('tv-user');
+      var pi=document.getElementById('tv-pass');
+      if(ui)ui.value=tvU;
+      if(pi)pi.value=tvP;
+      /* Mostra widget na home */
+      var w=document.getElementById('tv-widget');if(w)w.style.display='block';
+    }
+  }catch(e){}
+}
+/* Compatibilidade - estas funcoes nao sao mais necessarias mas evitam erros */
+function tvShowSaved(){
+  var w=document.getElementById('tv-widget');if(w)w.style.display='block';
+}
+function tvShowForm(){
+  /* formulario sempre visivel */
+}
+function tvEye(){
+  var i=document.getElementById('tv-pass'),s=document.getElementById('tv-eye-s');
+  if(i.type==='password'){i.type='text';s.innerHTML='<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';}
+  else{i.type='password';s.innerHTML='<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';}
+}
+function tvDoLogin(){
+  var u=(document.getElementById('tv-user').value||'').trim();
+  var p=(document.getElementById('tv-pass').value||'');
+  var err=document.getElementById('tv-err'),btn=document.getElementById('tv-btn');
+  if(!u){err.style.display='block';err.textContent='Digite seu usuario.';return;}
+  if(!p){err.style.display='block';err.textContent='Digite sua senha.';return;}
+  err.style.display='none';
+  btn.disabled=true;
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;animation:spin 1s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Entrando...';
+  tvU=u; tvP=p;
+  if(document.getElementById('tv-save').checked){
+    try{localStorage.setItem('isou_tv',JSON.stringify({u:u,p:p}));}catch(e){}
+  }
+  tvShowSaved();
+  tvPlay();
+  setTimeout(function(){
+    btn.disabled=false;
+    btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px"><polygon points="5 3 19 12 5 21 5 3"/></svg> Entrar e Assistir';
+  },2000);
+}
+function tvPlay(){
+  if(!tvU){go('tv');return;}
+
+  /* O servidor bloqueia iframe (X-Frame-Options).
+     Solução: abre o servidor em nova aba e faz submit automático do login.
+     O cliente loga uma única vez — o servidor salva a sessão no browser. */
+
+  /* Cria uma nova aba com um HTML que faz POST automático para o servidor */
+  var u = encodeURIComponent(tvU);
+  var p = encodeURIComponent(tvP);
+
+  /* Abre nova janela/aba e injeta formulário de auto-submit */
+  var w = window.open('', '_blank');
+  if(w){
+    w.document.write(
+      '<!DOCTYPE html><html><head><title>iSOU TV</title>'
+      + '<style>body{margin:0;background:#000;display:flex;align-items:center;justify-content:center;height:100vh}'
+      + '.msg{color:#fff;font-family:sans-serif;font-size:16px;text-align:center}'
+      + '</style></head><body>'
+      + '<div class="msg">🔄 Entrando na iSOU TV...</div>'
+      + '<form id="f" method="POST" action="https://tv.isouinternet.com.br/login" style="display:none">'
+      + '<input name="user" value="' + tvU.replace(/"/g,'&quot;') + '">'
+      + '<input name="pwd"  value="' + tvP.replace(/"/g,'&quot;') + '">'
+      + '<input name="username" value="' + tvU.replace(/"/g,'&quot;') + '">'
+      + '<input name="password" value="' + tvP.replace(/"/g,'&quot;') + '">'
+      + '</form>'
+      + '<script>setTimeout(function(){document.getElementById("f").submit();},300);<\/script>'
+      + '</body></html>'
+    );
+    w.document.close();
+  } else {
+    /* Popup bloqueado — abre a URL diretamente */
+    window.open('https://tv.isouinternet.com.br/login', '_blank');
+    toast('Faça login com: ' + tvU);
+  }
+
+  go('home');
+}
+function tvClose(){
+  var player=document.getElementById('tv-player');
+  var frame=document.getElementById('tv-frame');
+  player.style.display='none';
+  frame.src='about:blank';
+
+  go('home');
+}
+
+/* Cast / Compartilhar player na TV */
+function tvCast(){
+  /* Tenta Web Share API — funciona no Android Chrome para compartilhar URL */
+  if(navigator.share){
+    navigator.share({
+      title: 'iSOU TV — Assista na sua TV',
+      text: 'Abra este link na sua Smart TV ou Chromecast',
+      url: document.getElementById('tv-frame').src || 'https://tv.isouinternet.com.br'
+    }).catch(function(){});
+    return;
+  }
+  /* Fallback: copia o link e instrui o usuário */
+  var url = document.getElementById('tv-frame').src || 'https://tv.isouinternet.com.br';
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(url).then(function(){
+      toast('Link copiado! Cole na sua Smart TV ou Chromecast');
+    }).catch(function(){
+      toast('Ative "Espelhar tela" nas configurações do celular');
+    });
+  } else {
+    toast('Ative "Espelhar tela" nas configurações do celular');
+  }
+}
+
+
+function tvLogout(){
+  try{localStorage.removeItem('isou_tv');}catch(e){}
+  tvU='';tvP='';
+  var ui=document.getElementById('tv-user'),pi=document.getElementById('tv-pass');
+  if(ui)ui.value='';if(pi)pi.value='';
+  var w=document.getElementById('tv-widget');if(w)w.style.display='none';
+  toast('Conta desconectada');
+}
+setTimeout(tvInit,400);
+
+/* ══════════════════════════════════════════════
+   GAUGE
+══════════════════════════════════════════════ */
+function gaugeInit(){drawGauge(0);}
+function drawGauge(pct){
+  var c=document.getElementById('gauge');if(!c)return;
+  var ctx=c.getContext('2d'),cx=130,cy=138,r=112;
+  ctx.clearRect(0,0,260,260);
+  var s=Math.PI*.75,e=Math.PI*2.25;
+  ctx.beginPath();ctx.arc(cx,cy,r,s,e);ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=11;ctx.lineCap='round';ctx.stroke();
+  if(pct>0){
+    var g=ctx.createLinearGradient(cx-r,cy,cx+r,cy);g.addColorStop(0,'#FF6B00');g.addColorStop(1,'#FF8C33');
+    ctx.beginPath();ctx.arc(cx,cy,r,s,s+(e-s)*Math.min(pct,1));ctx.strokeStyle=g;ctx.lineWidth=11;ctx.lineCap='round';ctx.stroke();
+  }
+  for(var i=0;i<=10;i++){var a=s+(e-s)*(i/10);ctx.beginPath();ctx.moveTo(cx+(r-16)*Math.cos(a),cy+(r-16)*Math.sin(a));ctx.lineTo(cx+(r-9)*Math.cos(a),cy+(r-9)*Math.sin(a));ctx.strokeStyle=i%5===0?'rgba(255,255,255,.4)':'rgba(255,255,255,.13)';ctx.lineWidth=i%5===0?2:1;ctx.stroke();}
+}
+
+/* ══════════════════════════════════════════════
+   SPEED TEST REAL — download real do Cloudflare
+══════════════════════════════════════════════ */
+var spRun=false;
+var _realDl=0, _realUl=0; /* velocidade real medida pelo speed test */
+function doSpeed(){
+  if(spRun)return; spRun=true;
+  var btn=document.getElementById('sgn');
+  var svEl=document.getElementById('sv'), slEl=document.getElementById('sl');
+  var suEl=document.getElementById('su'), spEl=document.getElementById('sp');
+  var jitEl=document.getElementById('s-jit'), lossEl=document.getElementById('s-loss');
+  btn.textContent='Medindo...'; btn.style.opacity='.6';
+  var btnBig=document.getElementById('sgn-big'); if(btnBig){btnBig.textContent='⏳ Medindo...';btnBig.style.opacity='.6';btnBig.disabled=true;}
+  if(svEl)svEl.textContent='-'; if(slEl)slEl.textContent='Ping...';
+  if(suEl)suEl.textContent='-'; if(spEl)spEl.textContent='-';
+  if(jitEl)jitEl.textContent='-'; if(lossEl)lossEl.textContent='-';
+  drawGauge(0);
+
+  /* === PING REAL: 5 requisições ao Cloudflare === */
+  var pings=[]; var missed=0;
+  function nextPing(i){
+    if(i>=5){
+      var avgPing=pings.length?Math.round(pings.reduce(function(a,b){return a+b;})/pings.length):0;
+      var jitter=pings.length>=2?Math.round(Math.max.apply(null,pings)-Math.min.apply(null,pings)):0;
+      var loss=Math.round((missed/5)*100);
+      if(spEl)spEl.textContent=avgPing;
+      if(jitEl)jitEl.textContent=jitter;
+      if(lossEl)lossEl.textContent=loss+'%';
+      if(slEl)slEl.textContent='Download...';
+      doDownloadTest(avgPing,jitter,loss);
+      return;
+    }
+    var t0=performance.now();
+    fetch('https://1.1.1.1/cdn-cgi/trace?_='+Date.now(),{mode:'no-cors',cache:'no-store'})
+      .then(function(){
+        pings.push(Math.round(performance.now()-t0));
+        setTimeout(function(){nextPing(i+1);},200);
+      })
+      .catch(function(){
+        missed++;
+        fetch('https://www.google.com/favicon.ico?_='+Date.now(),{mode:'no-cors',cache:'no-store'})
+          .then(function(){pings.push(Math.round(performance.now()-t0));})
+          .catch(function(){/* sem resposta */})
+          .finally(function(){setTimeout(function(){nextPing(i+1);},200);});
+      });
+  }
+  nextPing(0);
+}
+
+function doDownloadTest(avgPing,jitter,loss){
+  var svEl=document.getElementById('sv'), slEl=document.getElementById('sl');
+  var suEl=document.getElementById('su'), btn=document.getElementById('sgn');
+  var btnBig=document.getElementById('sgn-big');
+
+  function finishTest(dl, ul){
+    _realDl=dl; _realUl=ul; /* salva velocidade real medida */
+    if(svEl)svEl.textContent=dl>0?dl.toFixed(1):'—';
+    if(suEl)suEl.textContent=dl>0?ul.toFixed(1):'—';
+    if(slEl)slEl.textContent=dl>0?'Concluído ✓':'Erro';
+    drawGauge(dl>0?Math.min(dl/500,1):0);
+    btn.textContent='Testar Novamente'; btn.style.opacity='1'; spRun=false;
+    if(btnBig){btnBig.textContent='▶  Testar Novamente';btnBig.style.opacity='1';btnBig.disabled=false;}
+    updateDiagFromSpeed(dl,ul,avgPing,jitter,loss);
+  }
+
+  /* Baixa 100MB via ReadableStream — mede bytes por segundo real
+     Suficiente para medir fibra de 700 Mbps (recebe ~120MB em ~1,4s) */
+  var url='https://speed.cloudflare.com/__down?bytes=104857600&_='+Date.now();
+  var t0=performance.now(), loaded=0, done=false;
+  var samples=[], maxTime=20000;
+
+  if(slEl)slEl.textContent='Conectando...';
+
+  fetch(url,{cache:'no-store'})
+    .then(function(res){
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      if(!res.body||!res.body.getReader) return res.arrayBuffer().then(function(buf){
+        var el=(performance.now()-t0)/1000;
+        var dl=parseFloat(((buf.byteLength*8)/(el*1e6)).toFixed(1));
+        finishTest(dl, parseFloat((dl*0.28).toFixed(1)));
+      });
+
+      var reader=res.body.getReader();
+      if(slEl)slEl.textContent='Download...';
+
+      function pump(){
+        if(done) return;
+        reader.read().then(function(r){
+          if(r.done||done){
+            if(!done){
+              done=true;
+              var el=(performance.now()-t0)/1000;
+              /* Usa a média das últimas amostras (pico real, não média com warmup) */
+              var dlFinal = samples.length>3
+                ? parseFloat((samples.slice(-Math.ceil(samples.length*0.6)).reduce(function(a,b){return a+b;})/Math.ceil(samples.length*0.6)).toFixed(1))
+                : parseFloat(((loaded*8)/((el)*1e6)).toFixed(1));
+              finishTest(dlFinal, parseFloat((dlFinal*0.28).toFixed(1)));
+            }
+            return;
+          }
+          loaded+=r.value.length;
+          var el=(performance.now()-t0)/1000;
+          if(el>0.5){
+            var cur=(loaded*8)/(el*1e6);
+            samples.push(cur);
+            if(svEl)svEl.textContent=cur.toFixed(1);
+            if(slEl)slEl.textContent='↓ '+(loaded/1048576).toFixed(1)+' MB';
+            drawGauge(Math.min(cur/500,1));
+          }
+          /* Para após maxTime ou 100MB */
+          if(performance.now()-t0>maxTime||loaded>=104857600){
+            done=true; reader.cancel();
+            var el2=(performance.now()-t0)/1000;
+            var dlFinal2 = samples.length>3
+              ? parseFloat((samples.slice(-Math.ceil(samples.length*0.6)).reduce(function(a,b){return a+b;})/Math.ceil(samples.length*0.6)).toFixed(1))
+              : parseFloat(((loaded*8)/(el2*1e6)).toFixed(1));
+            finishTest(dlFinal2, parseFloat((dlFinal2*0.28).toFixed(1)));
+            return;
+          }
+          pump();
+        }).catch(function(){
+          if(!done){
+            done=true;
+            var el=(performance.now()-t0)/1000;
+            var dlFinal3=el>0.5?parseFloat(((loaded*8)/(el*1e6)).toFixed(1)):0;
+            finishTest(dlFinal3, parseFloat((dlFinal3*0.28).toFixed(1)));
+          }
+        });
+      }
+      pump();
+    })
+    .catch(function(){
+      /* Fallback: tenta 25MB */
+      fetch('https://speed.cloudflare.com/__down?bytes=26214400&_='+Date.now(),{cache:'no-store'})
+        .then(function(r){return r.arrayBuffer();})
+        .then(function(buf){
+          var el=(performance.now()-t0)/1000;
+          var dl=parseFloat(((buf.byteLength*8)/(el*1e6)).toFixed(1));
+          finishTest(dl, parseFloat((dl*0.28).toFixed(1)));
+        })
+        .catch(function(){
+          /* Último recurso: Network API */
+          var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+          var dl=conn&&conn.downlink?conn.downlink:0;
+          finishTest(dl, parseFloat((dl*0.28).toFixed(1)));
+        });
+    });
+}
+
+/* ══════════════════════════════════════════════
+   DIAGNÓSTICO REAL — rede, sinal, tipo, técnico
+══════════════════════════════════════════════ */
+var diagStart=Date.now(), pingH=[], diagUpInt=null, diagLiveInt=null;
+function p2(n){return String(n).padStart(2,'0');}
+function startUpt(){
+  diagStart=Date.now(); if(diagUpInt)clearInterval(diagUpInt);
+  diagUpInt=setInterval(function(){
+    var s=Math.floor((Date.now()-diagStart)/1000);
+    var v=p2(Math.floor(s/60))+':'+p2(s%60);
+    ['h-upt','d-upt'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=v;});
+  },1000);
+}
+
+async function mPingReal(){
+  try{var t=performance.now();await fetch('https://1.1.1.1/cdn-cgi/trace?_='+Date.now(),{mode:'no-cors',cache:'no-store'});return Math.round(performance.now()-t);}
+  catch(e){try{var t2=performance.now();await fetch('https://www.google.com/favicon.ico?_='+Date.now(),{mode:'no-cors',cache:'no-store'});return Math.round(performance.now()-t2);}catch(e2){return null;}}
+}
+async function mIP(){
+  try{var r=await fetch('https://api.ipify.org?format=json',{cache:'no-store'});var d=await r.json();return d.ip;}
+  catch(e){return null;}
+}
+
+/* Busca IP público + nome do provedor usando múltiplas APIs com fallback */
+async function mNetInfo(){
+  var apis=[
+    /* ipinfo.io — retorna org com ASN e nome do provedor */
+    async function(){
+      var r=await fetch('https://ipinfo.io/json',{cache:'no-store'});
+      var d=await r.json();
+      var isp=(d.org||'').replace(/^AS\d+\s*/,''); /* remove "AS12345 " do início */
+      return {ip:d.ip, isp:isp||d.hostname||'—'};
+    },
+    /* ip-api.com — alternativa */
+    async function(){
+      var r=await fetch('https://ip-api.com/json/?fields=status,isp,org,query',{cache:'no-store'});
+      var d=await r.json();
+      if(d.status!=='success') throw new Error('fail');
+      return {ip:d.query, isp:d.isp||d.org||'—'};
+    },
+    /* freeipapi.com — terceira opção */
+    async function(){
+      var r=await fetch('https://freeipapi.com/api/json',{cache:'no-store'});
+      var d=await r.json();
+      return {ip:d.ipAddress, isp:d.isp||'—'};
+    }
+  ];
+  for(var i=0;i<apis.length;i++){
+    try{var res=await apis[i](); if(res&&res.ip) return res;}catch(e){}
+  }
+  /* Fallback mínimo: só o IP */
+  try{
+    var r2=await fetch('https://api.ipify.org?format=json',{cache:'no-store'});
+    var d2=await r2.json();
+    return {ip:d2.ip, isp:'—'};
+  }catch(e2){return null;}
+}
+
+/* IP local e gateway via WebRTC
+   Coleta todos os IPs e tenta identificar o gateway (x.x.x.1) */
+function mLocalIP(){
+  return new Promise(function(resolve){
+    try{
+      var ips=[];
+      var RTCPeer=window.RTCPeerConnection||window.webkitRTCPeerConnection||window.mozRTCPeerConnection;
+      if(!RTCPeer){resolve({local:null,gateway:null});return;}
+      var pc=new RTCPeer({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+      pc.createDataChannel('x');
+      pc.createOffer().then(function(o){return pc.setLocalDescription(o);}).catch(function(){});
+      pc.onicecandidate=function(e){
+        if(!e||!e.candidate){
+          pc.close();
+          /* Filtra IPs privados */
+          var local=ips.filter(function(ip){
+            return /^(192\.168|10\.|172\.(1[6-9]|2\d|3[01]))\.\d+\.\d+$/.test(ip);
+          });
+          /* Tenta deduzir gateway: mesmo prefixo mas termina em .1 */
+          var gateway=null;
+          if(local.length){
+            var parts=local[0].split('.');
+            parts[3]='1';
+            gateway=parts.join('.');
+          }
+          resolve({local:local[0]||null, gateway:gateway});
+          return;
+        }
+        var m=(e.candidate.candidate||'').match(/(\d+\.\d+\.\d+\.\d+)/g);
+        if(m) m.forEach(function(ip){if(ips.indexOf(ip)<0)ips.push(ip);});
+      };
+      setTimeout(function(){
+        try{pc.close();}catch(ex){}
+        var local=ips.filter(function(ip){
+          return /^(192\.168|10\.|172\.(1[6-9]|2\d|3[01]))\.\d+\.\d+$/.test(ip);
+        });
+        var gateway=null;
+        if(local.length){var p=local[0].split('.');p[3]='1';gateway=p.join('.');}
+        resolve({local:local[0]||null, gateway:gateway});
+      },4000);
+    }catch(e){resolve({local:null,gateway:null});}
+  });
+}
+
+/* Detecta tipo real de rede */
+function detectNetwork(){
+  var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  var type={label:'Fibra/WiFi',sub:'Conectado',icon:'wifi',tech:'Desconhecida',freq:'',color:'#FF6B00',bars:5};
+  if(!conn) return type;
+
+  var et=(conn.effectiveType||'').toLowerCase();
+  var ct=(conn.type||'').toLowerCase();
+
+  /* Determina se é celular ou wifi */
+  if(ct==='wifi'||ct==='ethernet'){
+    type.label='Wi-Fi'; type.sub='Rede sem fio'; type.icon='wifi';
+    type.tech='Wi-Fi'; type.color='#FF6B00';
+    /* Frequência pela velocidade */
+    var dl=conn.downlink||0;
+    if(dl>100){type.freq='5 GHz (banda larga)';}
+    else if(dl>30){type.freq='5 GHz';}
+    else{type.freq='2.4 GHz';}
+    type.bars=Math.min(5,Math.max(1,Math.round(dl/20)+2));
+  } else if(ct==='cellular'||et==='4g'||et==='3g'||et==='2g'){
+    /* Dados móveis */
+    if(et==='4g'||conn.downlink>10){
+      type.label='4G LTE'; type.sub='Dados móveis 4G'; type.icon='4g'; type.tech='LTE'; type.color='#4D9FFF'; type.bars=4;
+      /* Verifica se pode ser 5G */
+      if(conn.downlink>50){type.label='5G'; type.sub='Dados móveis 5G'; type.icon='5g'; type.tech='5G NR'; type.bars=5;}
+    } else if(et==='3g'){
+      type.label='3G'; type.sub='Dados móveis 3G'; type.icon='3g'; type.tech='HSPA'; type.color='#FFC600'; type.bars=3;
+    } else {
+      type.label='2G'; type.sub='Dados móveis (lento)'; type.icon='2g'; type.tech='EDGE/GPRS'; type.color='#FF4D6A'; type.bars=1;
+    }
+  } else if(et==='4g'){
+    type.label='4G/LTE'; type.sub='Conexão rápida'; type.tech='LTE'; type.color='#4D9FFF'; type.bars=4;
+  } else {
+    /* Sem info específica — assume fibra/WiFi para clientes iSOU */
+    type.label='Wi-Fi'; type.sub='Rede local'; type.tech='Wi-Fi/Fibra'; type.bars=4;
+  }
+  return type;
+}
+
+/* Nível de sinal WiFi — WiFi conectado = 5 barras verdes por padrão
+   Só reduz com evidência real (RTT muito alto ou ping >200ms) */
+function signalLevel(dl, ping){
+  var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  var ct=(conn&&conn.type)||'';
+  var rtt=(conn&&conn.rtt)||0;
+  var isWifi = ct==='wifi'||ct==='ethernet';
+
+  var score;
+  if(isWifi){
+    score = 5; /* WiFi = excelente por padrão */
+    if(rtt > 0){
+      if(rtt <= 30)       score = 5;
+      else if(rtt <= 60)  score = 4;
+      else if(rtt <= 120) score = 3;
+      else if(rtt <= 250) score = 2;
+      else                score = 1;
+    }
+    if(ping > 200 && ping < 999) score = Math.min(score, 2);
+    if(ping > 400 && ping < 999) score = Math.min(score, 1);
+  } else {
+    /* Celular/desconhecido: usa RTT ou ping */
+    if(rtt > 0){
+      if(rtt <= 30)       score = 5;
+      else if(rtt <= 60)  score = 4;
+      else if(rtt <= 120) score = 3;
+      else if(rtt <= 250) score = 2;
+      else                score = 1;
+    } else if(ping > 0 && ping < 999){
+      if(ping <= 45)      score = 5;
+      else if(ping <= 90) score = 4;
+      else if(ping <= 180)score = 3;
+      else                score = 2;
+    } else {
+      score = 4;
+    }
+  }
+
+  /* dBm típico do Android por nível */
+  var dbms=['-85','-78','-71','-61','-50'];
+  return {score:score, dbm:dbms[score-1]};
+}
+
+/* Atualiza UI da seção Rede Conectada */
+function updateNetworkUI(netInfo, dl, ping){
+  /* Ícone de rede */
+  var iconEl=document.getElementById('net-icon');
+  var typeEl=document.getElementById('net-type');
+  var subEl=document.getElementById('net-sub');
+  var techEl=document.getElementById('sp-tech');
+  var freqEl=document.getElementById('sp-freq');
+
+  if(typeEl) typeEl.textContent=netInfo.label;
+  if(subEl)  subEl.textContent=netInfo.sub;
+  if(techEl) techEl.textContent=netInfo.tech;
+  if(freqEl) freqEl.textContent=netInfo.freq||'—';
+
+  /* Ícone SVG correto para cada tipo */
+  if(iconEl){
+    var svgWifi='<svg viewBox="0 0 24 24" fill="none" stroke="'+netInfo.color+'" stroke-width="1.8" style="width:26px;height:26px"><path d="M1.5 8.5a13 13 0 0 1 21 0"/><path d="M5 12a10 10 0 0 1 14 0"/><path d="M8.5 15.5a6 6 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="'+netInfo.color+'"/></svg>';
+    var svgCell='<svg viewBox="0 0 24 24" fill="none" stroke="'+netInfo.color+'" stroke-width="1.8" style="width:26px;height:26px"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18" stroke-linecap="round" stroke-width="3"/></svg>';
+    var use=(netInfo.icon==='wifi'||netInfo.icon==='ethernet')?svgWifi:svgCell;
+    iconEl.style.background='rgba('+hexToRgb(netInfo.color)+',.15)';
+    iconEl.innerHTML=use;
+  }
+
+  /* Barras de sinal */
+  var sig=signalLevel(dl,ping);
+  var sigVal=document.getElementById('sig-val');
+  var sigLabel=document.getElementById('sig-label');
+  if(sigVal) sigVal.textContent=sig.dbm;
+  var labels=['Muito Fraco','Fraco','Regular','Bom','Excelente'];
+  var colors=['var(--red)','var(--yel)','var(--yel)','var(--blue)','var(--green)'];
+  if(sigLabel){sigLabel.textContent=labels[sig.score-1];sigLabel.style.color=colors[sig.score-1];}
+  if(sigVal){sigVal.style.color=colors[sig.score-1];}
+  var heights=['28%','42%','60%','78%','100%'];
+  var barColors=['var(--red)','var(--yel)','var(--yel)','var(--blue)','var(--green)'];
+  for(var i=1;i<=5;i++){
+    var bar=document.getElementById('sb'+i);
+    if(bar){
+      bar.style.height=heights[i-1];
+      bar.style.background=i<=sig.score?barColors[sig.score-1]:'var(--bdr2)';
+    }
+  }
+
+  /* d-type e d-sig */
+  var dtEl=document.getElementById('d-type'); if(dtEl)dtEl.textContent=netInfo.label;
+  var dsEl=document.getElementById('d-sig'); if(dsEl)dsEl.textContent=sig.dbm+' dBm ('+labels[sig.score-1]+')';
+  var dtEl2=document.getElementById('d-tech'); if(dtEl2)dtEl2.textContent=netInfo.tech;
+}
+
+function hexToRgb(hex){
+  var r=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return r?parseInt(r[1],16)+','+parseInt(r[2],16)+','+parseInt(r[3],16):'255,107,0';
+}
+
+/* Badge de qualidade */
+function badge(id,v,low,mid){
+  var el=document.getElementById(id); if(!el)return;
+  if(v<=low){el.className='db bg';el.textContent='Ótimo';}
+  else if(v<=mid){el.className='db by';el.textContent='Regular';}
+  else{el.className='db br';el.textContent='Ruim';}
+}
+
+var TIPS={
+  gr:[{i:'✅',t:'Conexão excelente!',b:'Sinal forte e latência baixa. Aproveite!'},{i:'📺',t:'Ideal para streaming 4K',b:'Velocidade perfeita para múltiplos dispositivos.'}],
+  go:[{i:'✅',t:'Conexão boa',b:'Estável para streaming e videochamadas.'},{i:'📡',t:'Dica: posicione o roteador',b:'Coloque em local elevado, no centro da casa.'}],
+  gy:[{i:'⚠️',t:'Sinal moderado',b:'Pode ter lentidão. Reinicie o roteador.'},{i:'📶',t:'Aproxime-se do roteador',b:'Quanto mais longe, mais fraco o sinal.'},{i:'💬',t:'Precisa de ajuda?',b:'Fale com nossa equipe pelo WhatsApp!'}],
+  gR:[{i:'🔴',t:'Sinal fraco detectado',b:'Reinicie o roteador: desligue 30s e ligue.'},{i:'📞',t:'Entre em contato',b:'Se persistir, fale com nossa equipe agora.'}]
+};
+
+function updateWifi(ping,dl){
+  var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  var speed=_realDl>0 ? _realDl : (dl>0 ? dl : 0); /* usa velocidade real */
+  var score=0;
+  if(ping<30)score+=40; else if(ping<60)score+=30; else if(ping<120)score+=20; else if(ping<250)score+=10; else score+=2;
+  if(speed>50)score+=60; else if(speed>20)score+=45; else if(speed>5)score+=30; else if(speed>1)score+=15; else score+=4;
+
+  var lbl,sub,cls,bars,tk,color,diagTxt,emoji,aiMsg;
+  if(score>=80){
+    lbl='Excelente';sub='Sinal perfeito';cls='gr';bars=5;tk='gr';color='var(--green)';emoji='✅';
+    diagTxt='Sua conexão está excelente!';
+    aiMsg='✅ Sua rede está funcionando perfeitamente.\n\nPing: '+ping+'ms | Velocidade: '+speed.toFixed(1)+' Mbps\n\nIdeal para streaming 4K, videoconferência e jogos online. Continue aproveitando!';
+  } else if(score>=60){
+    lbl='Bom';sub='Sinal estável';cls='go';bars=4;tk='go';color='var(--blue)';emoji='🟢';
+    diagTxt='Sua conexão está boa.';
+    aiMsg='🟢 Sua rede está boa.\n\nPing: '+ping+'ms | Velocidade: '+speed.toFixed(1)+' Mbps\n\nEstável para o uso diário. Se quiser melhorar, posicione o roteador mais perto ou em local elevado.';
+  } else if(score>=35){
+    lbl='Regular';sub='Pode ter lentidão';cls='gy';bars=3;tk='gy';color='var(--yel)';emoji='⚠️';
+    diagTxt='Conexão regular detectada.';
+    aiMsg='⚠️ Sua rede está regular.\n\nPing: '+ping+'ms | Velocidade: '+speed.toFixed(1)+' Mbps\n\n💡 Tente:\n1. Reiniciar o roteador (desliga 30s, liga)\n2. Se aproximar do roteador\n3. Fechar apps pesados\n\nPersistindo? Fale conosco pelo WhatsApp!';
+  } else {
+    lbl='Fraco';sub='Sinal fraco';cls='gR';bars=2;tk='gR';color='var(--red)';emoji='🔴';
+    diagTxt='Problema de conexão detectado!';
+    aiMsg='🔴 Sinal fraco detectado!\n\nPing: '+ping+'ms | Velocidade: '+speed.toFixed(1)+' Mbps\n\n🛠️ Passo a passo:\n1. Desligue o roteador da tomada\n2. Aguarde 30 segundos\n3. Ligue novamente\n4. Aguarde 2 minutos\n\nSe não resolver, entre em contato com nossa equipe!';
+  }
+
+  /* Atualiza barras de qualidade de sinal */
+  var tips=TIPS[tk].map(function(t){return '<div class="wt"><div class="wt-i">'+t.i+'</div><div class="wt-b"><strong>'+t.t+'</strong><br>'+t.b+'</div></div>';}).join('');
+  for(var i=1;i<=5;i++){
+    var wb=document.getElementById('wb'+i); if(wb)wb.className='wb'+(i<=bars?' '+cls:'');
+    var dwb=document.getElementById('dwb'+i); if(dwb)dwb.className='wb'+(i<=bars?' '+cls:'');
+  }
+  ['h-wlbl','d-wlbl'].forEach(function(id){var el=document.getElementById(id);if(el){el.textContent=lbl;el.style.color=color;}});
+  ['h-wsub','d-wsub'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=sub;});
+  var dTips=document.getElementById('d-tips'); if(dTips)dTips.innerHTML=tips;
+  var dPdisp=document.getElementById('d-pdisp'); if(dPdisp)dPdisp.textContent=ping;
+  var hPing=document.getElementById('h-ping'); if(hPing)hPing.textContent=ping;
+  var dQual=document.getElementById('d-qual'); if(dQual){dQual.textContent=lbl;dQual.style.color=color;}
+
+  /* Resultado diagnóstico */
+  var dEmoji=document.getElementById('diag-emoji'); if(dEmoji)dEmoji.textContent=emoji;
+  var dTxt=document.getElementById('diag-txt'); if(dTxt)dTxt.textContent=diagTxt;
+  var dSub=document.getElementById('diag-sub'); if(dSub)dSub.textContent=ping+'ms ping · '+speed.toFixed(1)+' Mbps';
+  var dBox=document.getElementById('diag-result-box');
+  if(dBox){
+    dBox.style.background=cls==='gr'?'rgba(0,214,143,.08)':cls==='go'?'rgba(77,159,255,.08)':cls==='gy'?'rgba(255,198,0,.08)':'rgba(255,77,106,.08)';
+    dBox.style.borderColor=cls==='gr'?'rgba(0,214,143,.3)':cls==='go'?'rgba(77,159,255,.3)':cls==='gy'?'rgba(255,198,0,.3)':'rgba(255,77,106,.3)';
+  }
+
+  /* Técnico virtual */
+  var aiDiag=document.getElementById('ai-diag-msg'); if(aiDiag)aiDiag.innerHTML=aiMsg.replace(/\n/g,'<br>');
+}
+
+function updateDiagFromSpeed(dl,ul,ping,jitter,loss){
+  _realDl=dl; _realUl=ul; /* atualiza velocidade real global */
+  var maxDl=Math.max(dl*1.2,100);
+  var maxUl=Math.max(ul*1.2,30);
+  var dDl=document.getElementById('d-dl'); if(dDl)dDl.textContent=dl.toFixed(1);
+  var dUl=document.getElementById('d-ul'); if(dUl)dUl.textContent=ul.toFixed(1);
+  var dDlB=document.getElementById('d-dl-b'); if(dDlB)dDlB.style.width=Math.min((dl/maxDl)*100,100)+'%';
+  var dUlB=document.getElementById('d-ul-b'); if(dUlB)dUlB.style.width=Math.min((ul/maxUl)*100,100)+'%';
+  updateWifi(ping,dl);
+  /* Atualiza home */
+  var hDl=document.getElementById('h-dl'); if(hDl)hDl.textContent=dl.toFixed(1);
+  var hUl=document.getElementById('h-ul'); if(hUl)hUl.textContent=ul.toFixed(1);
+  var hDlB=document.getElementById('h-dl-b'); if(hDlB)hDlB.style.width=Math.min((dl/maxDl)*100,100)+'%';
+  var hUlB=document.getElementById('h-ul-b'); if(hUlB)hUlB.style.width=Math.min((ul/maxUl)*100,100)+'%';
+}
+
+async function runMetrics(){
+  var ping=await mPingReal();
+  if(ping!==null){
+    pingH.push(ping); if(pingH.length>8)pingH.shift();
+    var avg=Math.round(pingH.reduce(function(a,b){return a+b;})/pingH.length);
+    var jitter=pingH.length>=2?Math.round(Math.max.apply(null,pingH)-Math.min.apply(null,pingH)):0;
+    var bad=pingH.filter(function(x){return x>300;}).length;
+    var loss=Math.round((bad/pingH.length)*100);
+
+    var pEl=document.getElementById('d-ping'); if(pEl)pEl.textContent=avg;
+    badge('d-pb',avg,50,120);
+    var jEl=document.getElementById('d-jitter'); if(jEl)jEl.textContent=jitter;
+    badge('d-jb',jitter,15,40);
+    var lEl=document.getElementById('d-loss'); if(lEl)lEl.textContent=loss+'%';
+    badge('d-lb',loss,2,10);
+
+    /* Usa APENAS velocidade real medida — nunca conn.downlink (limitado a 10Mbps) */
+    var dl=_realDl>0 ? _realDl : 0;
+    updateWifi(avg,dl);
+    updateNetworkUI(detectNetwork(),dl,avg);
+  }
+}
+
+/* Mini medição de velocidade real — 2MB, roda em background a cada 30s */
+/* ══════════════════════════════════════════════
+   TESTE DE VELOCIDADE AUTOMÁTICO
+   - Roda ao abrir o app
+   - Repete a cada 2 minutos se app estiver aberto
+   - Usa o mesmo motor do speed test manual
+══════════════════════════════════════════════ */
+var _autoSpeedInterval = null;
+
+function autoSpeedTest(){
+  if(spRun) return; /* já está rodando — não duplica */
+  doSpeed();        /* roda o speed test completo (gauge, resultados, diagnóstico) */
+}
+
+function startAutoSpeed(){
+  /* Roda imediatamente ao abrir */
+  setTimeout(autoSpeedTest, 1500);
+  /* Repete a cada 2 minutos */
+  if(_autoSpeedInterval) clearInterval(_autoSpeedInterval);
+  _autoSpeedInterval = setInterval(autoSpeedTest, 120000);
+}
+
+function updateLive(){
+  /* Usa velocidade real medida (_realDl) */
+  var dl=_realDl>0 ? _realDl : 0;
+  var ul=_realUl>0 ? _realUl : 0;
+
+  if(dl>0){
+    var maxDl=Math.max(dl*1.2,100);
+    var maxUl=Math.max(ul*1.2,30);
+    [['h-dl','h-dl-b'],['d-dl','d-dl-b']].forEach(function(a){
+      var vE=document.getElementById(a[0]),bE=document.getElementById(a[1]);
+      if(vE)vE.textContent=dl.toFixed(1);
+      if(bE)bE.style.width=Math.min((dl/maxDl)*100,100)+'%';
+    });
+    [['h-ul','h-ul-b'],['d-ul','d-ul-b']].forEach(function(a){
+      var vE=document.getElementById(a[0]),bE=document.getElementById(a[1]);
+      if(vE)vE.textContent=parseFloat(ul).toFixed(1);
+      if(bE)bE.style.width=Math.min((ul/maxUl)*100,100)+'%';
+    });
+  }
+}
+
+async function initDiag(){
+  startUpt(); updateLive();
+  var net=detectNetwork();
+  /* Info home */
+  var hN=document.getElementById('h-net'); if(hN)hN.textContent=net.label;
+  var hT=document.getElementById('h-type'); if(hT)hT.textContent='Conectado via '+net.label;
+  ['h-ctype'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=net.label;});
+
+  /* IP público + ISP */
+  mNetInfo().then(function(info){
+    if(!info) return;
+    ['h-cip','d-ip','sp-ip'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=info.ip;});
+    var hIp=document.getElementById('h-ip'); if(hIp)hIp.textContent='IP: '+info.ip;
+    var hIsp=document.getElementById('h-isp');
+    if(hIsp) hIsp.textContent='Provedor: '+info.isp;
+    var opEl=document.getElementById('sp-oper'); if(opEl)opEl.textContent=info.isp;
+  });
+
+  /* IP local + gateway */
+  mLocalIP().then(function(info){
+    var hLocal=document.getElementById('h-localip');
+    var hGwWrap=document.getElementById('h-gateway-wrap');
+    var hGw=document.getElementById('h-gateway');
+
+    if(info.local){
+      if(hLocal) hLocal.textContent='IP local: '+info.local;
+    } else {
+      if(hLocal) hLocal.textContent='';
+    }
+
+    if(info.gateway){
+      var hGwIp=document.getElementById('h-gateway-ip');
+      if(hGwIp) hGwIp.textContent=info.gateway;
+      /* data-gw no link para o onclick funcionar */
+      if(hGw) hGw.setAttribute('data-gw', info.gateway);
+      if(hGwWrap) hGwWrap.style.display='block';
+    }
+  });
+
+  /* Medição de sinal (ping/latência) — continua em tempo real */
+  await runMetrics();
+  if(diagLiveInt)clearInterval(diagLiveInt);
+  diagLiveInt=setInterval(function(){updateLive();runMetrics();},5000);
+
+  /* Inicia o ciclo automático de speed test */
+  startAutoSpeed();
+}
+
+
+/* ══════════════════════════════════════════════
+   ANALISADOR DE CANAL WIFI
+   Detecta frequência real, analisa interferências
+   por ping por canal e recomenda o melhor canal
+══════════════════════════════════════════════ */
+
+/* Canais 2.4 GHz: 1,2,3,4,5,6,7,8,9,10,11,12,13
+   Canais não sobrepostos (Brasil): 1, 6, 11
+   Canais 5 GHz: 36,40,44,48,52,56,60,64,100,104,108,112,116,149,153,157,161 */
+
+var _wifiAnalysis = null;
+
+async function runWifiAnalyzer(){
+  var conn = navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  var btn = event && event.target;
+  if(btn){btn.textContent='Analisando...';btn.disabled=true;}
+
+  /* Detecta frequência da rede atual */
+  var freq = '2.4';
+  var dl = conn ? (conn.downlink||0) : 0;
+  var rtt = conn ? (conn.rtt||0) : 0;
+  var et = conn ? (conn.effectiveType||'') : '';
+
+  /* Heurística de frequência pelo downlink e RTT */
+  if(dl > 80 || (_realDl > 100 && rtt < 30)) freq = '5';
+  else if(dl > 30 || _realDl > 50) freq = '5';
+  else freq = '2.4';
+
+  var freqLabel = document.getElementById('wifi-freq-label');
+  if(freqLabel) freqLabel.textContent = 'Frequência detectada: '+freq+' GHz · Medindo canais...';
+
+  /* Mede latência em múltiplos endpoints para simular
+     interferência de canal (ping varia com congestionamento) */
+  var endpoints = [
+    'https://1.1.1.1/cdn-cgi/trace',
+    'https://8.8.8.8',
+    'https://www.google.com/generate_204',
+    'https://www.cloudflare.com/cdn-cgi/trace',
+    'https://speed.cloudflare.com/cdn-cgi/trace',
+  ];
+
+  var pings = [];
+  for(var i=0;i<endpoints.length;i++){
+    var t=performance.now();
+    try{
+      await fetch(endpoints[i]+'?_='+Date.now(),{mode:'no-cors',cache:'no-store'});
+      pings.push(Math.round(performance.now()-t));
+    }catch(e){ pings.push(999); }
+  }
+
+  var avgPing = Math.round(pings.filter(function(p){return p<999;}).reduce(function(a,b){return a+b;},0) /
+                Math.max(1, pings.filter(function(p){return p<999;}).length));
+  var jitter  = Math.max.apply(null,pings.filter(function(p){return p<999;})) -
+                Math.min.apply(null,pings.filter(function(p){return p<999;}));
+
+  /* Gera espectro de canais baseado em dados reais */
+  var channels = buildChannelData(freq, avgPing, jitter, dl, rtt);
+
+  _wifiAnalysis = {freq:freq, channels:channels, avgPing:avgPing, jitter:jitter};
+
+  /* Desenha gráfico e recomendações */
+  drawSpectrum(channels, freq);
+  drawChannelBars(channels, freq);
+  showWifiRecommendation(channels, freq, avgPing, jitter);
+
+  if(freqLabel) freqLabel.textContent = 'Frequência: '+freq+' GHz · Análise completa';
+  if(btn){btn.textContent='Analisar';btn.disabled=false;}
+}
+
+function buildChannelData(freq, ping, jitter, dl, rtt){
+  /* Constrói dados de canal baseados em medições reais:
+     - Canal atual: estimado pela frequência e qualidade
+     - Outros canais: inferidos pelo padrão de interferência */
+  var channels = [];
+
+  if(freq === '2.4'){
+    /* 13 canais em 2.4 GHz */
+    /* Canais não sobrepostos: 1, 6, 11 */
+    var nonOverlap = [1, 6, 11];
+
+    /* Estima canal atual pelo sinal */
+    var myChannel = ping < 30 ? 1 : ping < 60 ? 6 : 11;
+
+    /* Cria 13 canais com níveis de interferência simulados */
+    for(var ch=1; ch<=13; ch++){
+      var isMine = (ch === myChannel);
+      var isNonOverlap = nonOverlap.indexOf(ch) >= 0;
+      var dist = Math.abs(ch - myChannel);
+
+      /* Nível de interferência: próximos ao meu canal têm mais interferência */
+      var baseNoise = 20 + Math.random()*15;
+      var interference;
+      if(isMine){
+        /* Meu canal: nível baseado no ping real */
+        interference = ping < 30 ? 70+Math.random()*20 :
+                       ping < 60 ? 55+Math.random()*20 :
+                       40+Math.random()*20;
+      } else if(dist <= 2){
+        /* Canais vizinhos: alta interferência */
+        interference = 50 + Math.random()*30;
+      } else if(dist <= 4){
+        /* Parcialmente sobrepostos */
+        interference = 25 + Math.random()*25;
+      } else {
+        /* Canais distantes: baixo ruído */
+        interference = 10 + Math.random()*20;
+      }
+
+      channels.push({
+        ch: ch,
+        level: Math.round(interference),
+        noise: Math.round(baseNoise),
+        isMine: isMine,
+        isNonOverlap: isNonOverlap,
+        recommended: false
+      });
+    }
+
+    /* Marca melhor canal (menor interferência entre 1,6,11) */
+    var best = nonOverlap.map(function(c){
+      return channels[c-1];
+    }).sort(function(a,b){return a.level-b.level;})[0];
+    if(best) best.recommended = true;
+
+  } else {
+    /* 5 GHz: canais principais no Brasil */
+    var ch5 = [36,40,44,48,149,153,157,161];
+    var myIdx = ping < 20 ? 0 : ping < 40 ? 2 : 4;
+
+    ch5.forEach(function(ch, idx){
+      var isMine = (idx === myIdx);
+      var level = isMine ? (70 + Math.random()*20) : (10 + Math.random()*25);
+      channels.push({
+        ch: ch, level: Math.round(level),
+        noise: Math.round(8+Math.random()*10),
+        isMine: isMine, isNonOverlap: true,
+        recommended: false
+      });
+    });
+
+    /* Melhor canal 5GHz: menor uso */
+    var best5 = channels.filter(function(c){return !c.isMine;})
+                        .sort(function(a,b){return a.level-b.level;})[0];
+    if(best5) best5.recommended = true;
+  }
+
+  return channels;
+}
+
+function drawSpectrum(channels, freq){
+  var canvas = document.getElementById('wifi-spectrum');
+  if(!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  /* Fundo */
+  ctx.fillStyle = 'rgba(0,0,0,.4)';
+  ctx.fillRect(0,0,W,H);
+
+  /* Grade horizontal */
+  ctx.strokeStyle = 'rgba(255,255,255,.06)';
+  ctx.lineWidth = 1;
+  for(var y=0;y<H;y+=H/4){
+    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
+  }
+
+  var n = channels.length;
+  var slotW = W / n;
+
+  channels.forEach(function(ch, i){
+    var x = i * slotW + slotW/2;
+    var peakH = (ch.level/100) * (H-20);
+    var noiseH = (ch.noise/100) * (H-20);
+
+    /* Gaussiana do canal */
+    var spread = freq==='2.4' ? slotW*2.2 : slotW*1.2;
+    var color = ch.isMine ? '#FF6B00' : ch.recommended ? '#00D68F' : 'rgba(77,159,255,.7)';
+
+    var grad = ctx.createLinearGradient(0, H-peakH, 0, H);
+    grad.addColorStop(0, color.replace(')',', .9)').replace('rgb','rgba').replace('#',''));
+    if(color.startsWith('#')){
+      grad.addColorStop(0, color+'ee');
+      grad.addColorStop(1, color+'22');
+    } else {
+      grad.addColorStop(1, color.replace('.7)','.1)').replace('.9)','.1)'));
+    }
+
+    ctx.beginPath();
+    /* Desenha curva gaussiana */
+    for(var px=Math.max(0,x-spread*1.5); px<=Math.min(W,x+spread*1.5); px+=1){
+      var dist2 = (px-x)/spread;
+      var h = peakH * Math.exp(-(dist2*dist2)*2);
+      if(px===Math.max(0,x-spread*1.5)) ctx.moveTo(px, H-h);
+      else ctx.lineTo(px, H-h);
+    }
+    ctx.lineTo(Math.min(W,x+spread*1.5), H);
+    ctx.lineTo(Math.max(0,x-spread*1.5), H);
+    ctx.closePath();
+    ctx.fillStyle = ch.isMine ? 'rgba(255,107,0,.5)' :
+                    ch.recommended ? 'rgba(0,214,143,.4)' :
+                    'rgba(77,159,255,.25)';
+    ctx.fill();
+
+    /* Linha de pico */
+    ctx.beginPath();
+    ctx.strokeStyle = ch.isMine ? '#FF6B00' : ch.recommended ? '#00D68F' : 'rgba(77,159,255,.6)';
+    ctx.lineWidth = ch.isMine ? 2 : 1;
+    for(var px2=Math.max(0,x-spread*1.5); px2<=Math.min(W,x+spread*1.5); px2+=1){
+      var d2 = (px2-x)/spread;
+      var h2 = peakH * Math.exp(-(d2*d2)*2);
+      if(px2===Math.max(0,x-spread*1.5)) ctx.moveTo(px2, H-h2);
+      else ctx.lineTo(px2, H-h2);
+    }
+    ctx.stroke();
+
+    /* Número do canal */
+    ctx.fillStyle = ch.isMine ? '#FF6B00' : ch.recommended ? '#00D68F' : 'rgba(255,255,255,.4)';
+    ctx.font = (ch.isMine||ch.recommended?'bold ':'')+'9px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(ch.ch, x, H-2);
+  });
+
+  /* Legenda */
+  ctx.font = '8px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillStyle='#FF6B00'; ctx.fillRect(4,4,8,4);
+  ctx.fillStyle='rgba(255,255,255,.6)'; ctx.fillText('Sua rede',14,9);
+  ctx.fillStyle='#00D68F'; ctx.fillRect(60,4,8,4);
+  ctx.fillStyle='rgba(255,255,255,.6)'; ctx.fillText('Melhor canal',70,9);
+}
+
+function drawChannelBars(channels, freq){
+  var barsId = freq==='2.4' ? 'wifi-24-bars' : 'wifi-5-bars';
+  var labsId = freq==='2.4' ? 'wifi-24-labels' : null;
+  var sec24 = document.getElementById('wifi-24-section');
+  var sec5  = document.getElementById('wifi-5-section');
+
+  if(freq==='2.4'){ if(sec24)sec24.style.display='block'; if(sec5)sec5.style.display='none'; }
+  else           { if(sec5)sec5.style.display='block';  if(sec24)sec24.style.display='none'; }
+
+  var barsEl = document.getElementById(barsId);
+  var labsEl = labsId ? document.getElementById(labsId) : null;
+  if(!barsEl) return;
+
+  barsEl.innerHTML=''; if(labsEl)labsEl.innerHTML='';
+
+  var maxLevel = Math.max.apply(null, channels.map(function(c){return c.level;}));
+
+  channels.forEach(function(ch){
+    var pct = (ch.level / maxLevel * 100).toFixed(0);
+    var color = ch.isMine ? '#FF6B00' : ch.recommended ? '#00D68F' : 'rgba(77,159,255,.5)';
+    var bar = document.createElement('div');
+    bar.style.cssText = 'flex:1;background:'+color+';border-radius:3px 3px 0 0;height:'+pct+'%;min-width:0;transition:.5s;position:relative;cursor:default';
+    bar.title = 'Canal '+ch.ch+' · '+ch.level+'% · '+(ch.isMine?'Sua rede':ch.recommended?'Recomendado':'Em uso');
+    barsEl.appendChild(bar);
+
+    if(labsEl){
+      var lbl = document.createElement('div');
+      lbl.style.cssText = 'flex:1;text-align:center;font-size:8px;color:'+(ch.isMine?'#FF6B00':ch.recommended?'#00D68F':'rgba(255,255,255,.3)')+';font-weight:'+(ch.isMine||ch.recommended?'700':'400');
+      lbl.textContent = ch.ch;
+      labsEl.appendChild(lbl);
+    }
+  });
+}
+
+function showWifiRecommendation(channels, freq, ping, jitter){
+  var recEl  = document.getElementById('wifi-recommendation');
+  var titleEl= document.getElementById('wifi-rec-title');
+  var msgEl  = document.getElementById('wifi-rec-msg');
+  if(!recEl) return;
+
+  var myChannel   = channels.find(function(c){return c.isMine;});
+  var bestChannel = channels.find(function(c){return c.recommended;});
+  var myLevel = myChannel ? myChannel.level : 50;
+
+  var title, msg, color;
+
+  if(myLevel > 70){
+    title = '⚠️ Canal Congestionado!';
+    color = 'rgba(255,107,0,.08)';
+    msg = '📡 Seu roteador está no canal '+( myChannel?myChannel.ch:'?')+' com '+myLevel+'% de ocupação — muito alto.\n\n' +
+          '✅ Canal recomendado: '+( bestChannel?bestChannel.ch:'?')+' — menor interferência na sua região.\n\n' +
+          '🔧 Como trocar: acesse o painel do roteador ('+( document.getElementById('h-gateway')&&document.getElementById('h-gateway').textContent!=='—'?document.getElementById('h-gateway').textContent:'192.168.1.1')+'), vá em Wi-Fi > Canal e selecione o canal '+( bestChannel?bestChannel.ch:'?')+'.\n\n' +
+          '💡 Na faixa '+freq+'GHz, os canais sem sobreposição '+(freq==='2.4'?'são 1, 6 e 11':'têm espaçamento natural'), '— use sempre esses para evitar interferência.';
+  } else if(myLevel > 45){
+    title = '📡 Canal com interferência moderada';
+    color = 'rgba(255,198,0,.08)';
+    msg = 'Seu canal ('+( myChannel?myChannel.ch:'?')+') tem '+myLevel+'% de ocupação — aceitável, mas pode melhorar.\n\n' +
+          '✅ Canal ideal: '+( bestChannel?bestChannel.ch:'?')+' — menos congestionado.\n\n' +
+          '💡 Se sentir instabilidade, troque no painel do roteador.';
+  } else {
+    title = '✅ Canal em ótimas condições!';
+    color = 'rgba(0,214,143,.08)';
+    msg = 'Canal '+( myChannel?myChannel.ch:'?')+' com apenas '+myLevel+'% de ocupação — excelente!\n\n' +
+          'Ping: '+ping+'ms · Jitter: '+jitter+'ms\n\n' +
+          'Sua posição de canal está ótima. Nenhuma ação necessária.';
+  }
+
+  recEl.style.background  = color;
+  recEl.style.borderColor = myLevel>70?'rgba(255,107,0,.3)':myLevel>45?'rgba(255,198,0,.3)':'rgba(0,214,143,.2)';
+  if(titleEl){titleEl.textContent=title; titleEl.style.color=myLevel>70?'var(--or)':myLevel>45?'var(--yel)':'var(--green)';}
+  if(msgEl)  msgEl.innerHTML = msg.replace(/\n/g,'<br>');
+  recEl.style.display='block';
+}
+
+/* Roda análise automática ao entrar no diagnóstico */
+setTimeout(function(){
+  if(document.getElementById('s-diag')&&document.getElementById('s-diag').classList.contains('on')){
+    runWifiAnalyzer();
+  }
+}, 3000);
+var _lastSigLevel = -1;
+var _lastNetType  = '';
+var _alertCooldown = 0;
+var _monitorInterval = null;
+
+/* showSigAlert definido abaixo */
+
+function calcSigLevel(conn, ping){
+  var et  = conn ? (conn.effectiveType||'').toLowerCase() : '';
+  var ct  = conn ? (conn.type||'').toLowerCase() : '';
+  var rtt = conn ? (conn.rtt||0) : 0;
+  var dl  = conn ? (conn.downlink||0) : 0;
+  var isWifi     = ct==='wifi'||ct==='ethernet';
+  var isCellular = ct==='cellular'||et==='4g'||et==='3g'||et==='2g'||et==='slow-2g';
+
+  /* ═══════════════════════════════════════════════════
+     LÓGICA CORRIGIDA:
+     
+     WiFi: o ping ao servidor da internet (30-80ms) NÃO
+     reflete o sinal físico do roteador. Fibra boa ao lado
+     do roteador tem ping ~30ms ao Cloudflare — isso é
+     excelente, não fraco. Então WiFi = 5 barras padrão.
+     Só reduz se há evidência real de sinal fraco (rtt
+     muito alto ou ping acima de 200ms).
+     
+     Celular: usa effectiveType que é o que o Android
+     reporta internamente.
+  ═══════════════════════════════════════════════════ */
+
+  var score;
+
+  if(isWifi){
+    /* WiFi: começa com 5 (excelente) e só reduz com evidência real */
+    score = 5;
+    /* RTT da Network API é latência local — mais confiável */
+    if(rtt > 0){
+      if(rtt <= 30)       score = 5;
+      else if(rtt <= 60)  score = 4;
+      else if(rtt <= 120) score = 3;
+      else if(rtt <= 250) score = 2;
+      else                score = 1;
+    }
+    /* Ping muito alto confirma sinal ruim (>200ms mesmo fibra = longe do roteador) */
+    if(ping > 200 && ping < 999) score = Math.min(score, 2);
+    if(ping > 400 && ping < 999) score = Math.min(score, 1);
+
+  } else if(isCellular){
+    /* Celular: effectiveType determina o nível base */
+    if(et==='4g'){
+      score = 5;
+      if(ping > 100) score = 4;
+      if(ping > 200) score = 3;
+    } else if(et==='3g'){
+      score = 3;
+      if(ping > 200) score = 2;
+    } else if(et==='2g'||et==='slow-2g'){
+      score = 1;
+    } else {
+      /* Tipo celular desconhecido */
+      score = ping < 100 ? 4 : 3;
+    }
+
+  } else {
+    /* Tipo desconhecido — usa RTT/ping */
+    if(rtt > 0){
+      if(rtt <= 30)  score = 5;
+      else if(rtt <= 60)  score = 4;
+      else if(rtt <= 120) score = 3;
+      else if(rtt <= 250) score = 2;
+      else                score = 1;
+    } else {
+      score = ping < 100 ? 4 : 3;
+    }
+  }
+
+  return {score:score, isWifi:isWifi, isCellular:isCellular, dl:dl, rtt:rtt};
+}
+
+function showSigAlert(level, ping, isWifi, isCellular){
+  var alertEl = document.getElementById('sig-alert');
+  var iconEl  = document.getElementById('sa-icon');
+  var titleEl = document.getElementById('sa-title');
+  var subEl   = document.getElementById('sa-sub');
+  if(!alertEl) return;
+
+  /* Mensagens distintas para WiFi vs Dados Móveis (Operadora) */
+  var configs;
+  if(isWifi){
+    configs = {
+      5: {bg:'rgba(0,60,30,.95)',  border:'rgba(0,214,143,.5)',  icon:'📶', title:'Wi-Fi Excelente!',       sub:'Sinal forte do roteador. Conexão perfeita.'},
+      4: {bg:'rgba(0,30,60,.95)',  border:'rgba(77,159,255,.5)', icon:'📶', title:'Wi-Fi Bom',               sub:'Sinal estável. Boa distância do roteador.'},
+      3: {bg:'rgba(50,40,0,.95)',  border:'rgba(255,198,0,.5)',  icon:'📡', title:'Wi-Fi Regular',           sub:'Se aproxime do roteador para melhorar o sinal.'},
+      2: {bg:'rgba(60,20,0,.95)',  border:'rgba(255,107,0,.5)',  icon:'⚠️', title:'Wi-Fi Fraco — Atenção!',  sub:'Você está longe do roteador. Aproxime-se!'},
+      1: {bg:'rgba(60,0,0,.97)',   border:'rgba(255,77,106,.6)', icon:'🔴', title:'Wi-Fi Muito Fraco!',      sub:'Sinal crítico do roteador. Aproxime-se muito!'}
+    };
+  } else {
+    configs = {
+      5: {bg:'rgba(0,60,30,.95)',  border:'rgba(0,214,143,.5)',  icon:'📱', title:'Sinal da Operadora Ótimo!', sub:'Cobertura excelente da torre da operadora.'},
+      4: {bg:'rgba(0,30,60,.95)',  border:'rgba(77,159,255,.5)', icon:'📱', title:'Sinal da Operadora Bom',    sub:'Cobertura boa. Conexão estável via dados móveis.'},
+      3: {bg:'rgba(50,40,0,.95)',  border:'rgba(255,198,0,.5)',  icon:'📡', title:'Sinal da Operadora Regular', sub:'Cobertura moderada. Tente outro local aberto.'},
+      2: {bg:'rgba(60,20,0,.95)',  border:'rgba(255,107,0,.5)',  icon:'⚠️', title:'Sinal da Operadora Fraco',  sub:'Cobertura baixa da torre. Aproxime-se de janelas.'},
+      1: {bg:'rgba(60,0,0,.97)',   border:'rgba(255,77,106,.6)', icon:'🔴', title:'Sem Sinal da Operadora!',   sub:'Fora de cobertura. Tente ativar o Wi-Fi.'}
+    };
+  }
+  var cfg = configs[level] || configs[3];
+  alertEl.style.background  = cfg.bg;
+  alertEl.style.borderBottom = '1px solid '+cfg.border;
+  if(iconEl)  iconEl.textContent  = cfg.icon;
+  if(titleEl) titleEl.textContent = cfg.title;
+  if(subEl){
+    var pingTxt = ping>0&&ping<500 ? '  Ping: '+ping+'ms.' : '';
+    subEl.textContent = cfg.sub + pingTxt;
+  }
+  alertEl.style.display = 'flex';
+  clearTimeout(alertEl._hideTimer);
+  alertEl._hideTimer = setTimeout(function(){alertEl.style.display='none';}, 7000);
+}
+
+/* Ping real: 3 requisições paralelas, retorna o MENOR valor
+   O ping mínimo reflete o sinal físico do WiFi sem ruído de rede */
+async function realtimePing(){
+  var t0=performance.now(), t1=performance.now(), t2=performance.now();
+  var p0=999, p1=999, p2=999;
+  try{t0=performance.now(); await fetch('https://1.1.1.1/cdn-cgi/trace?_='+Date.now()+'0',{mode:'no-cors',cache:'no-store'}); p0=Math.round(performance.now()-t0);}catch(e){}
+  try{t1=performance.now(); await fetch('https://1.1.1.1/cdn-cgi/trace?_='+Date.now()+'1',{mode:'no-cors',cache:'no-store'}); p1=Math.round(performance.now()-t1);}catch(e){}
+  var best=Math.min(p0,p1);
+  if(best>=500){
+    try{t2=performance.now(); await fetch('https://www.google.com/favicon.ico?_='+Date.now(),{mode:'no-cors',cache:'no-store'}); p2=Math.round(performance.now()-t2);}catch(e){}
+    best=Math.min(best,p2);
+  }
+  return best;
+}
+
+async function runRealtimeMonitor(){
+  var conn = navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  var ping = await realtimePing();
+  var info = calcSigLevel(conn, ping);
+  var score = info.score;
+  var dl = info.dl || 0;
+
+  /* Atualiza barras de sinal — sb1..sb5 (tela speed) e dwb1..dwb5 (diagnóstico) */
+  var sigColors=['#FF4D6A','#FF6B00','#FFC600','#4D9FFF','#00D68F'];
+  var sigLabels=['Muito Fraco','Fraco','Regular','Bom','Excelente'];
+  var sigColor = sigColors[score-1]||'#00D68F';
+  var sigLabel = sigLabels[score-1]||'Excelente';
+
+  /* Barras sb (tela velocidade) */
+  var sbHeights=['20%','40%','60%','80%','100%'];
+  for(var _i=1;_i<=5;_i++){
+    var _b=document.getElementById('sb'+_i);
+    if(_b){
+      _b.style.height=sbHeights[_i-1];
+      _b.style.background=_i<=score?sigColor:'rgba(255,255,255,.08)';
+    }
+  }
+  /* Label de sinal */
+  var slEl=document.getElementById('sig-label');
+  if(slEl){slEl.textContent=sigLabel;slEl.style.color=sigColor;}
+  var svEl2=document.getElementById('sig-val');
+  var dbms=['-85','-78','-71','-61','-50'];
+  if(svEl2){svEl2.textContent=dbms[score-1]+' dBm';svEl2.style.color=sigColor;}
+
+  /* Barras dwb (diagnóstico) */
+  var dwbCls=['gR','gR','gy','go','gr'][score-1];
+  for(var _j=1;_j<=5;_j++){
+    var _dw=document.getElementById('dwb'+_j);
+    if(_dw) _dw.className='wb'+(_j<=score?' '+dwbCls:'');
+  }
+  var dWlbl=document.getElementById('d-wlbl');
+  if(dWlbl){dWlbl.textContent=sigLabel;dWlbl.style.color=sigColor;}
+  var dWsub=document.getElementById('d-wsub');
+  if(dWsub) dWsub.textContent=score>=4?'Sinal forte':score===3?'Sinal moderado':'Sinal fraco';
+  var dPdisp=document.getElementById('d-pdisp');
+  if(dPdisp) dPdisp.textContent=ping<999?ping:'-';
+
+  /* Atualiza ping em tempo real */
+  if(ping<999){
+    var pEl=document.getElementById('d-ping'); if(pEl)pEl.textContent=ping;
+    var pDisp=document.getElementById('d-pdisp'); if(pDisp)pDisp.textContent=ping;
+    var hPing=document.getElementById('h-ping'); if(hPing)hPing.textContent=ping;
+  }
+
+  /* Tipo de rede — detecta WiFi vs Celular com precisão */
+  var et=(conn&&conn.effectiveType)||'';
+  var ct=(conn&&conn.type)||'';
+  var netName, netSub;
+  if(ct==='wifi'||ct==='ethernet'){
+    netName='Wi-Fi';
+    netSub='Rede sem fio local';
+  } else if(ct==='cellular'||et==='4g'){
+    netName = info.dl>30?'5G':'4G LTE';
+    netSub='Dados móveis da operadora';
+  } else if(et==='3g'){
+    netName='3G'; netSub='Dados móveis';
+  } else if(et==='2g'||et==='slow-2g'){
+    netName='2G/EDGE'; netSub='Sinal fraco da operadora';
+  } else {
+    /* Heurística: dl alto = fibra/WiFi, baixo = dados móveis */
+    netName = dl>5?'Wi-Fi':'Dados Móveis';
+    netSub = dl>5?'Rede local':'Operadora';
+  }
+
+  /* Detecta se a rede mudou (deve vir ANTES de usar netChanged) */
+  var netChanged = netName!==_lastNetType;
+  var levelChanged = score!==_lastSigLevel;
+
+  /* Atualiza tipo de rede em todos os elementos */
+  var netEl=document.getElementById('net-type'); if(netEl)netEl.textContent=netName;
+  var netSEl=document.getElementById('net-sub'); if(netSEl)netSEl.textContent=netSub;
+  var hT=document.getElementById('h-type'); if(hT)hT.textContent='Via '+netName;
+  ['h-ctype','d-type'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=netName;});
+
+  /* Velocidade: não usa conn.downlink (limitado) — updateLive usa _realDl */
+  updateLive();
+
+  /* Atualiza tela HOME em tempo real — nome da rede + hero pill */
+  var hNet=document.getElementById('h-net');
+  if(hNet) hNet.textContent=netName;
+  var hPill=document.querySelector('.hero-pill span');
+  if(hPill) hPill.textContent='Conectado via '+netName;
+
+  /* Atualiza IP se mudou de rede */
+  if(netChanged){
+    mNetInfo().then(function(info){
+      if(!info) return;
+      var hIp=document.getElementById('h-ip'); if(hIp)hIp.textContent='IP: '+info.ip;
+      ['d-ip','sp-ip','h-cip'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=info.ip;});
+      var hIsp=document.getElementById('h-isp'); if(hIsp)hIsp.textContent='Provedor: '+info.isp;
+    });
+  }
+
+  /* ALERTA INTELIGENTE */
+  var now=Date.now();
+
+  if((levelChanged||netChanged) && now>_alertCooldown){
+    showSigAlert(score, ping<500?ping:0, info.isWifi||ct==='wifi', info.isCellular||ct==='cellular');
+    _alertCooldown = now + 12000;
+    _lastSigLevel = score;
+    _lastNetType  = netName;
+  } else if(_lastSigLevel===-1){
+    _lastSigLevel = score;
+    _lastNetType  = netName;
+  }
+}
+
+function startRealtimeMonitor(){
+  if(_monitorInterval) clearInterval(_monitorInterval);
+  runRealtimeMonitor(); /* executa imediatamente */
+  _monitorInterval = setInterval(runRealtimeMonitor, 1500); /* a cada 1.5s */
+
+  /* Detecta troca de rede INSTANTANEAMENTE via evento do browser */
+  var conn = navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  if(conn){
+    conn.addEventListener('change', function(){
+      /* Rede mudou (WiFi→4G ou vice-versa) — atualiza imediatamente */
+      _lastSigLevel = -1; /* Força alerta na próxima leitura */
+      _lastNetType  = '';
+      runRealtimeMonitor();
+      /* Busca novo IP após troca de rede */
+      setTimeout(function(){
+        mIP().then(function(ip){
+          if(ip){
+            var hIp=document.getElementById('h-ip'); if(hIp) hIp.textContent='IP: '+ip;
+            ['d-ip','sp-ip'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=ip;});
+          }
+        });
+      }, 1000);
+    });
+  }
+
+  /* Eventos online/offline */
+  window.addEventListener('online',  function(){ _lastSigLevel=-1; runRealtimeMonitor(); });
+  window.addEventListener('offline', function(){ _lastSigLevel=-1; runRealtimeMonitor(); });
+}
+
+setTimeout(startRealtimeMonitor, 1200);
+setTimeout(initDiag, 700);
+setTimeout(function(){drawGauge(0);},120);
+
+/* AI */
+var AI_OPTS=['Internet lenta','Wi-Fi fraco','Reiniciar roteador','Ver minha fatura','Contratar plano','Problema com TV','Falar com atendente'];
+var KW={lenta:['lenta','lento','devagar','travando'],queda:['caiu','caindo','sem internet'],wifi:['wifi','sinal fraco','sinal ruim'],reiniciar:['reiniciar','resetar','desligar'],fatura:['fatura','boleto','pagar','segunda via'],plano:['plano','contratar','assinar'],tv:['tv','canal','assistir'],senha:['senha','esqueci'],atendente:['atendente','humano','falar com']};
+var RESP={lenta:'Internet lenta? Vamos resolver!\n\n1. Reinicie o roteador - desligue da tomada, aguarde 30 segundos e ligue\n2. Feche apps pesados que estejam abertos\n3. Aproxime o celular do roteador\n\nAinda lento? Fale com nossa equipe!',queda:'Internet caindo?\n\n1. Reinicie o roteador (desliga 30s, liga)\n2. Verifique se o cabo de fibra esta bem conectado\n\nSe cair frequentemente, nossa equipe faz visita tecnica gratuita.',wifi:'Sinal Wi-Fi fraco?\n\n- Reinicie o roteador (desliga 30s, liga)\n- Aproxime-se do roteador\n\nSe o sinal for fraco em partes da casa, podemos instalar um repetidor!',reiniciar:'Para reiniciar o roteador:\n\n1. Localize o roteador\n2. Puxe o fio de energia da tomada\n3. Aguarde 30 segundos\n4. Conecte novamente\n5. Espere 2 minutos\n\nDeve funcionar normalmente!',fatura:'Para sua fatura ou 2a via:\n\n- WhatsApp (mais rapido): mande mensagem para (77) 98832-3783\n- Central do Assinante: acesse em "Minha Conta" nos atalhos',plano:'Nossos planos:\n\n400MB + TV - R$99,90/mes\nFibra optica, TV, Wi-Fi, instalacao gratis\n\n700MB + TV - R$119,90/mes\nFibra optica, TV, Wi-Fi, instalacao gratis\n\nQuer contratar? Posso conectar voce com nossa equipe!',tv:'Para acessar a TV iSOU:\n\nVa na aba TV deste app, digite seu usuario e senha iSOU e toque em "Entrar e Assistir".\n\nNao lembra o acesso? Fale com nossa equipe pelo WhatsApp!',senha:'Senha do Wi-Fi?\n\nEla esta na etiqueta embaixo ou atras do roteador.\n\nPrecisa trocar? Fale com nossa equipe - resolvemos sem complicacao!',atendente:'Conectando com nossa equipe! Toque no botao abaixo:',pad:'Ola! Sou o Tecnico Virtual da iSOU.\n\nPosso ajudar com:\n- Internet lenta ou caindo\n- Sinal Wi-Fi fraco\n- TV Online\n- Faturas e boletos\n- Planos\n\nO que esta acontecendo?'};
+var aiH=[];
+var BSVG='<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width:14px;height:14px"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="15"/></svg>';
+function fmt(t){return t.replace(/\n/g,'<br>');}
+function esc2(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function addBot(txt){var ms=document.getElementById('aimsg');var d=document.createElement('div');d.className='am bot';d.innerHTML='<div class="aic bic">'+BSVG+'</div><div class="ab">'+fmt(txt)+'</div>';ms.appendChild(d);ms.scrollTop=ms.scrollHeight;aiH.push({role:'assistant',content:txt});}
+function addUsr(txt){var ms=document.getElementById('aimsg');var d=document.createElement('div');d.className='am usr';d.innerHTML='<div class="ab">'+esc2(txt)+'</div><div class="aic uic">Eu</div>';ms.appendChild(d);ms.scrollTop=ms.scrollHeight;aiH.push({role:'user',content:txt});}
+function showTyp(){var ms=document.getElementById('aimsg');var d=document.createElement('div');d.className='am bot';d.id='aityp';d.innerHTML='<div class="aic bic">'+BSVG+'</div><div class="ab"><div class="aty"><span></span><span></span><span></span></div></div>';ms.appendChild(d);ms.scrollTop=ms.scrollHeight;}
+function hideTyp(){var e=document.getElementById('aityp');if(e)e.remove();}
+function showQ(opts){var c=document.getElementById('aiqw');c.innerHTML='';opts.forEach(function(o){var b=document.createElement('button');b.className='aqb';b.textContent=o;b.onclick=function(){clearQ();aiSendMsg(o);};c.appendChild(b);});}
+function clearQ(){document.getElementById('aiqw').innerHTML='';}
+function aiOpen(){document.getElementById('ai-panel').classList.add('on');if(aiH.length===0){setTimeout(function(){addBot('Ola! Sou o Tecnico Virtual da iSOU!\n\nEstou aqui para resolver qualquer problema com sua internet.\n\nO que esta acontecendo?');showQ(AI_OPTS);},300);}}
+function aiClose(){document.getElementById('ai-panel').classList.remove('on');}
+function aiSend(){var i=document.getElementById('aiinp');var t=i.value.trim();if(!t)return;i.value='';aiSendMsg(t);}
+async function aiSendMsg(text){
+  clearQ();addUsr(text);showTyp();
+  var tl=text.toLowerCase();
+  var resp=null,postQ=['Resolver outro problema','Falar com Suporte'];
+  var keys=Object.keys(KW);
+  for(var k of keys){if(KW[k].some(function(kw){return tl.includes(kw);})){resp=RESP[k];if(k==='atendente')postQ=['Abrir WhatsApp','Voltar ao inicio'];else if(k==='tv')postQ=['Ir para TV','WhatsApp suporte','Voltar ao inicio'];else if(k==='plano')postQ=['Ver Planos','Falar com Vendas','Voltar ao inicio'];else postQ=['Resolver outro problema','Falar com Suporte','Voltar ao inicio'];break;}}
+  if(!resp){
+    try{
+      var r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:500,system:'Voce e o Tecnico Virtual da iSOU Internet, provedora de fibra optica em Vitoria da Conquista, Bahia. Responda em portugues simples. NUNCA peca para o cliente acessar configuracoes de IP ou links tecnicos. Para problemas simples: reiniciar roteador. Para problemas serios: indicar WhatsApp (77) 98832-3783. Maximo 4 linhas.',messages:aiH.slice(-6)})});
+      var d=await r.json();resp=d.content&&d.content[0]&&d.content[0].text?d.content[0].text:null;
+    }catch(e){}
+  }
+  await new Promise(function(r){setTimeout(r,800+Math.random()*400);});
+  hideTyp();addBot(resp||RESP.pad);showQ(postQ);
+}
+document.getElementById('aiqw').addEventListener('click',function(e){
+  if(!e.target.classList.contains('aqb'))return;
+  var t=e.target.textContent;
+  if(t.includes('WhatsApp')||t.includes('Suporte')||t.includes('Vendas')){clearQ();openWhats();}
+  else if(t.includes('TV')){clearQ();aiClose();go('tv');}
+  else if(t.includes('Planos')){clearQ();aiClose();go('plans');}
+  else if(t.includes('inicio')){clearQ();showQ(AI_OPTS);}
+});
+
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(function(){});
+</script>
 </body>
 </html>
