@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>iSOU Internet</title>
+  <meta name="description" content="TV, velocidade, diagnóstico, 2ª via de boleto, planos e suporte da iSOU Internet no iPhone.">
+  <meta name="theme-color" content="#f57c00">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="iSOU">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <style>
+    :root {
+      --navy: #071830;
+      --navy-2: #0b264a;
+      --orange: #f57c00;
+      --green: #22c55e;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--navy);
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    #app-frame {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      border: 0;
+      background: var(--navy);
+    }
+    #loading {
+      position: fixed;
+      inset: 0 0 calc(72px + var(--safe-bottom)) 0;
+      display: grid;
+      place-items: center;
+      background: var(--navy);
+      z-index: 20;
+      transition: opacity .25s ease;
+    }
+    #loading.hidden { opacity: 0; pointer-events: none; }
+    .loading-card { text-align: center; padding: 24px; }
+    .loading-card img { width: 92px; height: 92px; border-radius: 22px; }
+    .loading-card strong { display: block; margin-top: 16px; font-size: 22px; }
+    .loading-card span { display: block; margin-top: 6px; color: #cbd5e1; }
+    .spinner {
+      width: 34px; height: 34px; margin: 20px auto 0;
+      border: 4px solid rgba(255,255,255,.22);
+      border-top-color: var(--orange); border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* A barra fica fora do iframe: o conteúdo termina acima dela e
+       nenhuma aba, inclusive Diagnóstico, fica coberta. */
+    #bottom-bar {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 7px 8px calc(7px + var(--safe-bottom));
+      background: rgba(7, 24, 48, .97);
+      border-top: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 -8px 24px rgba(0,0,0,.28);
+      z-index: 30;
+    }
+    .bar-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 16px;
+      padding: 7px 2px 6px;
+      background: transparent;
+      color: #e2e8f0;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 650;
+      line-height: 1.15;
+      cursor: pointer;
+    }
+    .bar-btn:active { background: rgba(255,255,255,.12); }
+    .bar-btn .icon { display: block; font-size: 21px; line-height: 1.05; margin-bottom: 2px; }
+    .bar-btn.whatsapp {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 5px 16px rgba(34,197,94,.35);
+    }
+
+    .overlay {
+      position: fixed; inset: 0; z-index: 50;
+      display: none; align-items: flex-end; justify-content: center;
+      padding: 16px 16px calc(16px + var(--safe-bottom));
+      background: rgba(2, 8, 23, .62);
+    }
+    .overlay.open { display: flex; }
+    .sheet {
+      width: min(100%, 520px);
+      max-height: min(82dvh, 680px);
+      overflow: auto;
+      border-radius: 26px;
+      padding: 22px;
+      background: #0b264a;
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    }
+    .sheet-head { display: flex; gap: 14px; align-items: center; }
+    .sheet-head img { width: 58px; height: 58px; border-radius: 15px; }
+    .sheet h2 { margin: 0; font-size: 23px; }
+    .sheet p { color: #cbd5e1; line-height: 1.5; }
+    .steps { margin: 18px 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      margin: 12px 0;
+      padding-left: 46px;
+      line-height: 1.45;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute; left: 0; top: -2px;
+      width: 32px; height: 32px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--orange); color: #fff; font-weight: 800;
+    }
+    .primary, .secondary, .menu-link {
+      width: 100%; border: 0; border-radius: 16px;
+      padding: 15px 16px; margin-top: 10px;
+      font: inherit; font-size: 16px; font-weight: 750;
+      text-align: center; text-decoration: none; cursor: pointer;
+    }
+    .primary { background: var(--orange); color: #fff; }
+    .secondary { background: rgba(255,255,255,.1); color: #fff; }
+    .menu-link {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(255,255,255,.08); color: #fff; text-align: left;
+    }
+    .menu-link small { display: block; margin-top: 3px; color: #cbd5e1; font-weight: 500; }
+    .close-x {
+      margin-left: auto; width: 38px; height: 38px; border: 0;
+      border-radius: 50%; background: rgba(255,255,255,.1);
+      color: #fff; font-size: 22px; cursor: pointer;
+    }
+    #offline {
+      position: fixed; inset: 0 0 calc(72px + var(--safe-bottom)) 0;
+      z-index: 40; display: none; place-items: center;
+      padding: 24px; background: var(--navy); text-align: center;
+    }
+    #offline.open { display: grid; }
+    #offline img { width: 92px; height: 92px; border-radius: 22px; }
+    #offline p { color: #cbd5e1; line-height: 1.5; }
+    @media (orientation: landscape) and (max-height: 500px) {
+      #bottom-bar { padding-top: 4px; padding-bottom: calc(4px + var(--safe-bottom)); }
+      .bar-btn { padding-top: 4px; padding-bottom: 3px; font-size: 11px; }
+      .bar-btn .icon { font-size: 18px; }
+      #loading, #offline { bottom: calc(58px + var(--safe-bottom)); }
+    }
+  </style>
+</head>
+<body>
+  <iframe id="app-frame" title="iSOU Internet" src="./index.html"
+    allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+    allowfullscreen></iframe>
+
+  <div id="loading" aria-live="polite">
+    <div class="loading-card">
+      <img src="./icons/apple-touch-icon.png" alt="">
+      <strong>iSOU Internet</strong>
+      <span>Conectando...</span>
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <div id="offline" role="alert">
+    <div>
+      <img src="./icons/apple-touch-icon.png" alt="">
+      <h2>Sem internet</h2>
+      <p>Confira o Wi-Fi ou os dados móveis e tente de novo.</p>
+      <button class="primary" type="button" id="retry-btn">Tentar de novo</button>
+    </div>
+  </div>
+
+  <nav id="bottom-bar" aria-label="Menu do app iSOU">
+    <button class="bar-btn" type="button" id="home-btn"><span class="icon">⌂</span>Início</button>
+    <button class="bar-btn" type="button" id="back-btn"><span class="icon">←</span>Voltar</button>
+    <button class="bar-btn" type="button" id="refresh-btn"><span class="icon">↻</span>Atualizar</button>
+    <button class="bar-btn whatsapp" type="button" id="whatsapp-btn"><span class="icon">◉</span>WhatsApp</button>
+    <button class="bar-btn" type="button" id="more-btn"><span class="icon">☰</span>Mais</button>
+  </nav>
+
+  <section class="overlay" id="install-overlay" aria-modal="true" role="dialog" aria-labelledby="install-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <img src="./icons/apple-touch-icon.png" alt="">
+        <div>
+          <h2 id="install-title">Instalar o iSOU no iPhone</h2>
+          <p style="margin:4px 0 0">Grátis, sem App Store.</p>
+        </div>
+        <button class="close-x" type="button" data-close="install-overlay" aria-label="Fechar">×</button>
+      </div>
+      <ol class="steps">
+        <li>Toque no botão <strong>Compartilhar</strong> do Safari, o quadrado com a seta para cima.</li>
+        <li>Deslize e toque em <strong>Adicionar à Tela de Início</strong>.</li>
+        <li>Confira o nome <strong>iSOU</strong> e toque em <strong>Adicionar</strong>.</li>
+      </ol>
+      <p>Depois é só abrir pelo ícone iSOU na tela do iPhone. As atualizações chegam pelo site, sem reinstalar.</p>
+      <button class="primary" type="button" data-close="install-overlay">Entendi</button>
+    </div>
+  </section>
+
+  <section class="overlay" id="more-overlay" aria-modal="true" role="dialog" aria-labelledby="more-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <img src="./icons/apple-touch-icon.png" alt="">
+        <div>
+          <h2 id="more-title">Mais opções</h2>
+          <p style="margin:4px 0 0">Atalhos e ajustes do app</p>
+        </div>
+        <button class="close-x" type="button" data-close="more-overlay" aria-label="Fechar">×</button>
+      </div>
+      <button class="menu-link" type="button" id="central-btn">
+        <span>2ª via / Minha Conta<small>Central do Assinante</small></span><span>›</span>
+      </button>
+      <button class="menu-link" type="button" id="site-btn">
+        <span>Abrir o site oficial<small>www.isouinternet.com.br</small></span><span>›</span>
+      </button>
+      <button class="menu-link" type="button" id="share-btn">
+        <span>Compartilhar o app<small>Enviar o link de instalação do iPhone</small></span><span>›</span>
+      </button>
+      <button class="menu-link" type="button" id="install-help-btn">
+        <span>Como instalar no iPhone<small>Adicionar à Tela de Início</small></span><span>›</span>
+      </button>
+      <p style="font-size:14px">Planos: 400MB + TV por R$ 99,90/mês e 700MB + TV por R$ 119,90/mês. Condições de instalação e visita são combinadas com o suporte, conforme o local.</p>
+      <p style="font-size:13px">iSOU Internet para iPhone · versão web instalável 1.0</p>
+    </div>
+  </section>
+
+  <script>
+    'use strict';
+
+    var HOME_URL = './index.html';
+    var CENTRAL_URL = 'https://isouinternet.com.br/';
+    var SITE_URL = 'http://www.isouinternet.com.br/';
+    var WHATSAPP_URL = 'https://wa.me/5577988323783?text=' +
+      encodeURIComponent('Olá, iSOU Internet! Preciso de atendimento.');
+
+    var frame = document.getElementById('app-frame');
+    var loading = document.getElementById('loading');
+    var offline = document.getElementById('offline');
+    var frameLoads = 0;
+
+    function isStandalone() {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+    }
+    function isIOS() {
+      return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+    function openOverlay(id) {
+      document.getElementById(id).classList.add('open');
+    }
+    function closeOverlay(id) {
+      document.getElementById(id).classList.remove('open');
+      if (id === 'install-overlay') {
+        try { sessionStorage.setItem('isou-install-dismissed', '1'); } catch (e) {}
+      }
+    }
+    document.querySelectorAll('[data-close]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        closeOverlay(button.getAttribute('data-close'));
+      });
+    });
+    document.querySelectorAll('.overlay').forEach(function (overlay) {
+      overlay.addEventListener('click', function (event) {
+        if (event.target === overlay) closeOverlay(overlay.id);
+      });
+    });
+
+    function showOfflineIfNeeded() {
+      offline.classList.toggle('open', !navigator.onLine);
+      if (!navigator.onLine) loading.classList.add('hidden');
+    }
+    window.addEventListener('online', function () {
+      offline.classList.remove('open');
+      frame.src = HOME_URL;
+    });
+    window.addEventListener('offline', showOfflineIfNeeded);
+    document.getElementById('retry-btn').addEventListener('click', function () {
+      showOfflineIfNeeded();
+      if (navigator.onLine) frame.src = HOME_URL;
+    });
+
+    document.getElementById('home-btn').addEventListener('click', function () {
+      frame.src = HOME_URL;
+    });
+    document.getElementById('back-btn').addEventListener('click', function () {
+      if (frameLoads > 1) {
+        try { frame.contentWindow.history.back(); return; } catch (e) {}
+      }
+      frame.src = HOME_URL;
+    });
+    document.getElementById('refresh-btn').addEventListener('click', function () {
+      try {
+        frame.contentWindow.location.reload();
+      } catch (e) {
+        frame.src = HOME_URL;
+      }
+    });
+    document.getElementById('whatsapp-btn').addEventListener('click', function () {
+      window.open(WHATSAPP_URL, '_blank', 'noopener');
+    });
+    document.getElementById('more-btn').addEventListener('click', function () {
+      openOverlay('more-overlay');
+    });
+    document.getElementById('central-btn').addEventListener('click', function () {
+      closeOverlay('more-overlay');
+      frame.src = CENTRAL_URL;
+    });
+    document.getElementById('site-btn').addEventListener('click', function () {
+      window.open(SITE_URL, '_blank', 'noopener');
+    });
+    document.getElementById('install-help-btn').addEventListener('click', function () {
+      closeOverlay('more-overlay');
+      openOverlay('install-overlay');
+    });
+    document.getElementById('share-btn').addEventListener('click', async function () {
+      var data = {
+        title: 'iSOU Internet',
+        text: 'Instale o app iSOU Internet no iPhone: abra o link no Safari e toque em Compartilhar > Adicionar à Tela de Início.',
+        url: window.location.href.split('#')[0]
+      };
+      try {
+        if (navigator.share) await navigator.share(data);
+        else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(data.text + ' ' + data.url);
+          alert('Link do app copiado.');
+        }
+      } catch (e) {}
+    });
+
+    function norm(text) {
+      return (text || '').toLowerCase().normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    // Ajustes dentro do site atual, iguais aos do Android, sem alterar
+    // o index.html: barra do site some (a barra do PWA já faz esse papel),
+    // TV abre direto, 2ª via/Minha Conta vão para a Central, botões dos
+    // planos ficam laranja e nenhuma promessa de gratuidade fica visível.
+    function enhanceSite() {
+      var doc;
+      try { doc = frame.contentDocument; } catch (e) { return; }
+      if (!doc || !doc.documentElement) return;
+
+      var style = doc.getElementById('isou-iphone-fix');
+      if (!style) {
+        style = doc.createElement('style');
+        style.id = 'isou-iphone-fix';
+        (doc.head || doc.documentElement).appendChild(style);
+      }
+      style.textContent =
+        '#nav{display:none!important}' +
+        '#ai-fab,.ai-fab{bottom:16px!important}' +
+        '#toast{bottom:20px!important}' +
+        'video,canvas{object-fit:contain!important;background:#000!important}' +
+        '.isou-plan-cta{background:linear-gradient(135deg,#f57c00,#d26400)!important;' +
+        'color:#fff!important;border:none!important;' +
+        'box-shadow:0 4px 14px rgba(245,124,0,.35)!important}' +
+        '.isou-plan-cta *{color:#fff!important}';
+
+      function fixOnce() {
+        doc.querySelectorAll('[onclick]').forEach(function (el) {
+          var onclick = (el.getAttribute('onclick') || '').replace(/\s+/g, '');
+          if (onclick === "go('tv')" || onclick === "go('tv');") {
+            el.setAttribute('onclick',
+              "go('tv');setTimeout(function(){abrirPlayer('tv');},100)");
+          }
+        });
+
+        doc.querySelectorAll('a,button,[role="button"],[onclick],div,span')
+          .forEach(function (el) {
+            var text = norm(el.textContent);
+            if (text === '2a via boleto' || text === '2a via do boleto' ||
+                text === 'minha conta' || text === 'central do assinante') {
+              el.dataset.isouCentral = '1';
+              if (el.tagName === 'A') el.setAttribute('href', CENTRAL_URL);
+              if (el.hasAttribute('onclick')) {
+                el.setAttribute('onclick', "location.href='" + CENTRAL_URL + "'");
+              }
+            }
+            if (text.length <= 70 && text.indexOf('duvida') < 0 &&
+                /(assin|contrat|quero|escolh|solicit)/.test(text) &&
+                !(el.querySelector && el.querySelector('a,button'))) {
+              el.classList.add('isou-plan-cta');
+            }
+          });
+
+        doc.querySelectorAll('div,span,p,li,small,strong').forEach(function (el) {
+          if (el.children.length) return;
+          var text = norm(el.textContent);
+          if (text === 'instalacao gratis' || text === 'instalação grátis') {
+            el.textContent = 'Consulte condições';
+          }
+          if (text === 'via whatsapp' && el.parentElement &&
+              norm(el.parentElement.textContent).indexOf('2a via') >= 0) {
+            el.textContent = 'Central do Assinante';
+          }
+          if (text.indexOf('pelo whatsapp') >= 0 &&
+              text.indexOf('enviamos') >= 0) {
+            el.textContent = 'Toque em 2ª Via Boleto ou Minha Conta: abre a Central do Assinante para baixar a 2ª via.';
+          }
+        });
+      }
+
+      fixOnce();
+      if (!doc.documentElement.dataset.isouIphoneObserver) {
+        doc.documentElement.dataset.isouIphoneObserver = '1';
+        var timer = null;
+        new frame.contentWindow.MutationObserver(function () {
+          clearTimeout(timer);
+          timer = setTimeout(fixOnce, 250);
+        }).observe(doc.documentElement, { childList: true, subtree: true });
+        doc.addEventListener('click', function (event) {
+          var el = event.target;
+          for (var i = 0; i < 7 && el && el !== doc.body; i++) {
+            var text = norm(el.textContent);
+            if (text === '2a via boleto' || text === '2a via do boleto' ||
+                text === 'minha conta' || text === 'central do assinante') {
+              event.preventDefault();
+              event.stopPropagation();
+              frame.src = CENTRAL_URL;
+              return;
+            }
+            el = el.parentElement;
+          }
+        }, true);
+      }
+    }
+
+    frame.addEventListener('load', function () {
+      frameLoads++;
+      loading.classList.add('hidden');
+      showOfflineIfNeeded();
+      enhanceSite();
+    });
+    setTimeout(function () { loading.classList.add('hidden'); }, 8000);
+    showOfflineIfNeeded();
+
+    // Instrução só no Safari ainda não instalado. Dentro do PWA
+    // instalado (standalone), nunca mostra.
+    if (isIOS() && !isStandalone()) {
+      var dismissed = false;
+      try { dismissed = sessionStorage.getItem('isou-install-dismissed') === '1'; } catch (e) {}
+      if (!dismissed) setTimeout(function () { openOverlay('install-overlay'); }, 900);
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
