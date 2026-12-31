@@ -1,6 +1,6 @@
 {
-  "versionCode": 27,
-  "versionName": "4.5",
+  "versionCode": 28,
+  "versionName": "4.6",
   "apkUrl": "https://rsa368624.github.io/Appisou/app-isou.apk",
-  "notes": "Corrige a barra inferior cobrindo informacoes no Diagnostico e nas outras abas, e adiciona atualizacao dentro do app."
+  "notes": "Corrige de verdade a barra inferior: o site termina acima da barra em todas as abas, sem cobrir Metricas de Rede, Ping e Jitter no Diagnostico, e os rotulos Inicio, Voltar, Atualizar, WhatsApp e Mais nao cortam mais."
 }
