@@ -1,6 +1,6 @@
 {
-  "versionCode": 30,
-  "versionName": "4.8",
+  "versionCode": 31,
+  "versionName": "4.9",
   "apkUrl": "https://rsa368624.github.io/Appisou/app-isou.apk",
-  "notes": "Correcao do espaco preto: removido o espacador da pagina (a barra ja tem faixa propria e o conteudo termina acima dela). Diagnostico/Metricas de Rede rolam ate o fim sem buraco preto e sem nada atras da barra, rotulos inteiros, botao laranja dentro da tela."
+  "notes": "Diagnostico corrigido sem mexer na aba principal: a aba Diagnostico agora rola com o dedo ate Metricas de Rede acima da barra, sem buraco preto; textos sem contradicao (sinal excelente nao vem com sinal fraco), 4G/5G nao e chamado de Wi-Fi e velocidade 0.0 vira teste nao concluiu com botao tentar de novo."
 }
