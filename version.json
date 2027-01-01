@@ -1,6 +1,6 @@
 {
-  "versionCode": 29,
-  "versionName": "4.7",
+  "versionCode": 30,
+  "versionName": "4.8",
   "apkUrl": "https://rsa368624.github.io/Appisou/app-isou.apk",
-  "notes": "Barra inferior corrigida de verdade: o conteudo final rola totalmente acima da barra em todas as abas (Diagnostico/Metricas de Rede visivel), rotulos Inicio/Voltar/Atualizar/WhatsApp/Mais inteiros sem corte e botao flutuante laranja dentro da tela, sem encostar na lateral."
+  "notes": "Correcao do espaco preto: removido o espacador da pagina (a barra ja tem faixa propria e o conteudo termina acima dela). Diagnostico/Metricas de Rede rolam ate o fim sem buraco preto e sem nada atras da barra, rotulos inteiros, botao laranja dentro da tela."
 }
